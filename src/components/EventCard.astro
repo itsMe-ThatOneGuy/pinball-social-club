@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 
 const { event, index, description } = Astro.props;
+
+const reversed = index % 2 !== 0;
 ---
 
 <article
@@ -9,7 +11,12 @@ const { event, index, description } = Astro.props;
 >
     {
         event.thumbnail && (
-            <div class="aspect-4/3 overflow-hidden">
+            <div
+                class:list={[
+                    "aspect-4/3 overflow-hidden",
+                    reversed && "md:order-2",
+                ]}
+            >
                 <Image
                     src={event.thumbnail}
                     alt="test"
@@ -23,6 +30,7 @@ const { event, index, description } = Astro.props;
     <div
         class:list={[
             "flex flex-col gap-3",
+            reversed && event.image && "md:order-1",
             !event.thumbnail && "md:col-span-2",
         ]}
     >
