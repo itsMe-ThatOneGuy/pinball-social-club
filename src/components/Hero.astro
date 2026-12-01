@@ -1,0 +1,55 @@
+---
+import backgroundImg from "../images/backgroundTemp.jpg";
+---
+
+<section
+    class="relative flex h-[80svh] min-h-150 items-center justify-center bg-cover bg-center bg-no-repeat md:justify-start"
+    style={`background-image: url(${backgroundImg.src})`}
+>
+    <!-- Background overlay -->
+    <div
+        class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/20"
+    >
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
+        <div class="max-w-xl text-center md:text-left">
+            <h1
+                class="text-4xl font-bold text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            >
+                Hello World
+            </h1>
+
+            <p
+                class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-white sm:text-lg md:mx-0 md:text-xl"
+            >
+                Pinball Pinball Pinball Pinbal Pinball
+            </p>
+
+            <div
+                class="mt-8 flex flex-wrap justify-center gap-3 sm:gap-5 md:justify-start"
+            >
+                <a
+                    href="/games"
+                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                >
+                    GAMES
+                </a>
+
+                <a
+                    href="/events"
+                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                >
+                    EVENTS
+                </a>
+
+                <a
+                    href="/calendar"
+                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                >
+                    CALENDAR
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
