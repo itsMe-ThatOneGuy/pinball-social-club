@@ -10,7 +10,7 @@ import Social from "./Social.astro";
             class="hidden h-22 w-full basis-1/2 items-center px-[4vw] md:flex"
         >
             <div class="logo-container">
-                <a href="/" class="text-5xl">PSC</a>
+                <a href={`${import.meta.env.BASE_URL}`} class="text-5xl">PSC</a>
             </div>
             <div class="nav-container ml-auto text-2xl">
                 <Nav navClass="flex" linkClass="ml-2.5 leading-5" />
@@ -23,7 +23,9 @@ import Social from "./Social.astro";
             class="flex h-22 w-full basis-1/2 items-center px-[4vw] md:hidden"
         >
             <div class="">
-                <a class="text-3xl" href="/">PSC </a>
+                <a class="text-3xl" href={`${import.meta.env.BASE_URL}`}
+                    >PSC
+                </a>
             </div>
             <div class="ml-auto">
                 <button
