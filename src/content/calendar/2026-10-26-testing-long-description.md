@@ -1,7 +1,7 @@
 ---
 title: Testing long description
 eventDates:
-  - 2026-10-26
+  - 2026-12-30
 doorTime: 2:49 PM
 startTime: 2:49 PM
 thumbnail: /src/assets/uploads/eventbgtest.png
