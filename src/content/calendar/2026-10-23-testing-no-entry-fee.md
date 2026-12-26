@@ -1,7 +1,7 @@
 ---
 title: Testing no Entry fee
 eventDates:
-  - 2026-10-23
+  - 2027-02-26
 doorTime: 2:05 PM
 startTime: 2:05 PM
 prize: Top 3
