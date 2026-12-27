@@ -1,0 +1,13 @@
+---
+import { Image } from "astro:assets";
+import footerBanner from "../assets/desktop-footer-banner-cropped.png";
+---
+
+<div class="aspect-14/1 w-full overflow-hidden">
+    <Image
+        src={footerBanner}
+        alt="Pinball • Community • Good Times"
+        class="block h-full w-full scale-110 object-cover object-center"
+        loading="lazy"
+    />
+</div>
