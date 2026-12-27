@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
     "@lucide/astro": "^1.72.0",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^7.4.3",
