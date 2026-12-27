@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+    --color-arcade-black: #141414;
+    --color-arcade-dark: #1e1e1e;
+    --color-arcade-surface: #252525;
+    --color-arcade-orange: #f57c00;
+    --color-arcade-blue: #2a9ddf;
+    --color-arcade-cream: #f0ede4;
+    --color-arcade-paper: #eae2ce;
+    --color-arcade-muted: #d8d5cc;
+
+    --font-display: "Barlow Condensed", sans-serif;
+    --font-body: "Barlow", sans-serif;
+    --font-scoreboard: "DSEG7 Classic", monospace;
+}
+
+body {
+    background: var(--color-arcade-dark);
+    color: var(--color-arcade-cream);
+    font-family: var(--font-body);
+}
