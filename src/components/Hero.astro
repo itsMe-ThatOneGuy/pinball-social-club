@@ -1,55 +1,126 @@
 ---
 import backgroundImg from "../images/backgroundTemp.jpg";
+import desktopBanner from "../assets/desktop-banner.png";
+import { Image } from "astro:assets";
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const bannerRatio = desktopBanner.height / desktopBanner.width;
+const bannerOverlap = `${bannerRatio * 50}vw`;
 ---
 
 <section
-    class="relative flex h-[80svh] min-h-150 items-center justify-center bg-cover bg-center bg-no-repeat md:justify-start"
-    style={`background-image: url(${backgroundImg.src})`}
+    class="hero relative isolate flex min-h-[90svh] items-center justify-center bg-cover bg-center bg-no-repeat"
+    style={`
+        background-image: url(${backgroundImg.src});
+        --banner-overlap: ${bannerOverlap};
+    `}
 >
     <!-- Background overlay -->
     <div
-        class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/20"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/65 to-black/40"
     >
     </div>
 
-    <div class="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
-        <div class="max-w-xl text-center md:text-left">
-            <h1
-                class="text-4xl font-bold text-white sm:text-5xl md:text-6xl lg:text-7xl"
-            >
-                Hello World
-            </h1>
-
+    <!-- Hero content -->
+    <div
+        class="hero-content relative z-30 mx-auto flex w-full max-w-7xl justify-center px-6"
+    >
+        <div class="max-w-4xl text-center">
+            <!-- Eyebrow text -->
             <p
-                class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-white sm:text-lg md:mx-0 md:text-xl"
+                class="mb-3 font-bold tracking-[0.3em] text-[#F57C00] uppercase sm:text-lg"
             >
-                Pinball Pinball Pinball Pinbal Pinball
+                Play • Compete • Connect
             </p>
 
+            <!-- Main heading -->
+            <h1
+                class="hero-title font-[Bebas_Neue] leading-[0.95] tracking-wide text-[#F0EDE4]"
+            >
+                The Pinball
+                <span class="block text-[#F57C00]"> Social Club </span>
+            </h1>
+
+            <!-- Operating hours -->
             <div
-                class="mt-8 flex flex-wrap justify-center gap-3 sm:gap-5 md:justify-start"
+                class="hero-hours mx-auto inline-block border-y-2 border-[#2A9DDF] px-4 py-4 text-[#F0EDE4] sm:px-6"
+            >
+                <p class="text-base font-semibold sm:text-lg">
+                    Tuesday <span class="text-[#F57C00]">•</span>
+                    Thursday <span class="text-[#F57C00]">•</span>
+                    Friday
+                </p>
+
+                <p class="mt-1 text-lg font-bold sm:text-xl">3 – 9 PM</p>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div
+                class="hero-actions flex flex-wrap justify-center gap-3 sm:gap-5"
             >
                 <a
-                    href={`${import.meta.env.BASE_URL}/games`}
-                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                    href={`${baseUrl}/events`}
+                    class="border-2 border-[#F57C00] bg-[#F57C00] px-7 py-3 font-bold tracking-wider text-[#1E1E1E] uppercase transition-all hover:-translate-y-1 hover:bg-[#FF9833]"
                 >
-                    GAMES
+                    Events →
                 </a>
 
                 <a
-                    href={`${import.meta.env.BASE_URL}/events`}
-                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                    href={`${baseUrl}/games`}
+                    class="border-2 border-[#2A9DDF] bg-transparent px-7 py-3 font-bold tracking-wider text-[#F0EDE4] uppercase transition-all hover:-translate-y-1 hover:bg-[#2A9DDF] hover:text-[#1E1E1E]"
                 >
-                    EVENTS
+                    Games →
                 </a>
 
                 <a
-                    href={`${import.meta.env.BASE_URL}/calendar`}
-                    class="rounded-xl bg-amber-50 px-5 py-3 font-semibold text-red-600 transition-colors hover:bg-amber-100"
+                    href={`${baseUrl}/calendar`}
+                    class="border-2 border-[#F0EDE4] bg-transparent px-7 py-3 font-bold tracking-wider text-[#F0EDE4] uppercase transition-all hover:-translate-y-1 hover:bg-[#F0EDE4] hover:text-[#1E1E1E]"
                 >
-                    CALENDAR
+                    Calendar →
                 </a>
             </div>
         </div>
     </div>
+
+    <!-- Overlapping decorative banner -->
+    <div
+        class="pointer-events-none absolute bottom-0 left-0 z-20 w-full translate-y-1/2"
+        aria-hidden="true"
+    >
+        <Image class="block h-auto w-full" src={desktopBanner} alt="" />
+    </div>
 </section>
+
+<style>
+    .hero {
+        --header-height: 6rem;
+        --hero-spacing: clamp(1.5rem, 4svh, 3rem);
+        --hero-top-spacing: var(--hero-spacing);
+    }
+
+    @media (min-width: 1024px) {
+        .hero {
+            --hero-top-spacing: 6rem;
+        }
+    }
+
+    .hero-content {
+        padding-top: calc(var(--header-height) + var(--hero-top-spacing));
+
+        padding-bottom: calc(var(--banner-overlap) + var(--hero-spacing));
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 8vw, 6rem);
+    }
+
+    .hero-hours {
+        margin-top: clamp(1rem, 3svh, 1.5rem);
+    }
+
+    .hero-actions {
+        margin-top: clamp(1.25rem, 4svh, 2rem);
+    }
+</style>

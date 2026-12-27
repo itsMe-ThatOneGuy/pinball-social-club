@@ -1,43 +1,226 @@
 ---
 import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
 
-const { event, index, description } = Astro.props;
+interface Props {
+    event: CollectionEntry<"events">["data"];
+    index: number;
+}
+
+const { event, index } = Astro.props;
 
 const reversed = index % 2 !== 0;
+const number = String(index + 1).padStart(2, "0");
 ---
 
 <article
-    class="grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-2 md:gap-10 md:py-12"
+    class:list={[
+        "event-card grid grid-cols-1 items-center gap-8",
+        "py-12 md:gap-14 md:py-20",
+        event.thumbnail && "md:grid-cols-2",
+        reversed && "event-reversed",
+    ]}
 >
+    <!-- Event Image -->
     {
         event.thumbnail && (
             <div
                 class:list={[
-                    "aspect-4/3 overflow-hidden",
+                    "event-image-frame relative",
                     reversed && "md:order-2",
                 ]}
             >
-                <Image
-                    src={event.thumbnail}
-                    alt="test"
-                    class="h-full w-full object-cover"
-                    loading="lazy"
-                />
+                <div class="aspect-4/3 overflow-hidden">
+                    <Image
+                        src={event.thumbnail}
+                        alt=""
+                        class="h-full w-full object-cover"
+                        loading="lazy"
+                    />
+                </div>
+
+                <!-- Decorative Corner -->
+                <span
+                    class="image-corner"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
             </div>
         )
     }
 
+    <!-- Event Information -->
     <div
         class:list={[
-            "flex flex-col gap-3",
-            reversed && event.image && "md:order-1",
-            !event.thumbnail && "md:col-span-2",
+            "event-content relative",
+            reversed && event.thumbnail && "md:order-1",
+            !event.thumbnail && "mx-auto w-full max-w-3xl",
         ]}
     >
-        <h3 class="text-2xl font-bold">{event.title}</h3>
-        <p class="text-sm tracking-[0.2em] text-amber-400 uppercase">
-            {event.frequency}
-        </p>
-        <div class="event-body leading-relaxed" set:html={description} />
+        <div
+            class="event-number"
+            aria-hidden="true"
+        >
+            {number} /
+        </div>
+
+        {
+            event.frequency && (
+                <p class="frequency-label mt-2 mb-4">
+                    {event.frequency}
+                </p>
+            )
+        }
+
+        <h3 class="event-title text-4xl leading-[0.95] sm:text-5xl lg:text-6xl">
+            {event.title}
+        </h3>
+
+        <div
+            class="event-accent my-6"
+            aria-hidden="true"
+        ></div>
+
+        <div class="event-body text-lg leading-relaxed text-arcade-muted">
+            <slot />
+        </div>
     </div>
 </article>
+
+<style>
+    .event-card {
+        --event-accent: #f57c00;
+        --event-secondary: #2a9ddf;
+    }
+
+    .event-reversed {
+        --event-accent: #2a9ddf;
+        --event-secondary: #f57c00;
+    }
+
+    .event-title {
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+        overflow-wrap: break-word;
+    }
+
+    .event-number {
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1;
+        color: rgb(240 237 228 / 18%);
+    }
+
+    .frequency-label {
+        display: inline-block;
+        padding: 0.4rem 0.85rem;
+        background: var(--event-secondary);
+        color: #141414;
+        font-size: 0.75rem;
+        font-weight: 900;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+
+    .event-image-frame {
+        padding: 6px;
+        border: 2px solid #f0ede4;
+        background: #141414;
+        box-shadow: 7px 7px 0 var(--event-accent);
+    }
+
+    .image-corner {
+        position: absolute;
+        right: -0.65rem;
+        top: -0.65rem;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--event-secondary);
+        border: 2px solid #141414;
+        color: #141414;
+        font-size: 1.5rem;
+        transform: rotate(8deg);
+    }
+
+    .event-accent {
+        width: 5rem;
+        height: 4px;
+        background: linear-gradient(
+            to right,
+            var(--event-accent) 75%,
+            var(--event-secondary) 75%
+        );
+    }
+
+    .event-body {
+        overflow-wrap: anywhere;
+    }
+
+    .event-body :global(p + p) {
+        margin-top: 1rem;
+    }
+
+    .event-body :global(h2),
+    .event-body :global(h3),
+    .event-body :global(h4) {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        color: #f0ede4;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .event-body :global(ul),
+    .event-body :global(ol) {
+        margin-block: 1rem;
+        padding-left: 1.5rem;
+    }
+
+    .event-body :global(ul) {
+        list-style-type: disc;
+    }
+
+    .event-body :global(ol) {
+        list-style-type: decimal;
+    }
+
+    .event-body :global(li + li) {
+        margin-top: 0.5rem;
+    }
+
+    .event-body :global(strong) {
+        color: #f0ede4;
+        font-weight: 700;
+    }
+
+    .event-body :global(a) {
+        color: #2a9ddf;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .event-body :global(blockquote) {
+        margin-block: 1.5rem;
+        padding-left: 1rem;
+        border-left: 3px solid var(--event-accent);
+        font-style: italic;
+    }
+
+    @media (min-width: 768px) {
+        .event-reversed .event-image-frame {
+            box-shadow: -7px 7px 0 var(--event-accent);
+        }
+
+        .event-reversed .image-corner {
+            right: auto;
+            left: -0.65rem;
+            transform: rotate(-8deg);
+        }
+    }
+</style>

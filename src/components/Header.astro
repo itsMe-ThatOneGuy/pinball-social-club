@@ -3,91 +3,287 @@ import Nav from "./Nav.astro";
 import Social from "./Social.astro";
 ---
 
-<header class="absolute z-50 w-full">
-    <div class="header-background bg-white">
+<header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <div
+        id="header-bar"
+        class="border-b border-[#F57C00]/50 bg-[#1E1E1E]/90 backdrop-blur-sm"
+    >
+        <!-- Desktop header -->
         <div
             id="desktop-header"
-            class="hidden h-22 w-full basis-1/2 items-center px-[4vw] md:flex"
+            class="hidden h-22 w-full items-center px-[4vw] md:flex"
         >
-            <div class="logo-container">
-                <a href={`${import.meta.env.BASE_URL}`} class="text-5xl">PSC</a>
+            <a
+                href={`${import.meta.env.BASE_URL}`}
+                class="font-[Bebas_Neue] text-5xl tracking-wider text-[#F0EDE4] transition-colors hover:text-[#F57C00]"
+                aria-label="Pinball Social Club home"
+            >
+                PSC<span class="text-[#F57C00]">.</span>
+            </a>
+
+            <div class="ml-auto">
+                <Nav navClass="flex items-center gap-8" linkClass="text-lg" />
             </div>
-            <div class="nav-container ml-auto text-2xl">
-                <Nav navClass="flex" linkClass="ml-2.5 leading-5" />
-            </div>
-            <Social />
+
+            <Social
+                wrapperClass="ml-8 flex items-center gap-4 border-l border-[#F0EDE4]/20 pl-8"
+                iconClass="h-5 w-5"
+            />
         </div>
 
-        <div
-            id="mobile-header"
-            class="flex h-22 w-full basis-1/2 items-center px-[4vw] md:hidden"
-        >
-            <div class="">
-                <a class="text-3xl" href={`${import.meta.env.BASE_URL}`}
-                    >PSC
-                </a>
-            </div>
-            <div class="ml-auto">
-                <button
-                    id="mobile-nav-button"
-                    data-mobilenavopen="false"
-                    aria-expanded="false"
-                    aria-controls="mobile-nav"
-                >
-                    <p class="open-mobile-nav data-[mobilenavopen=true]:hidden">
-                        OPEN
-                    </p>
-                    <p
-                        class="close-mobile-nav hidden data-[mobilenavopen=true]:inline"
-                    >
-                        CLOSE
-                    </p>
-                </button>
-            </div>
+        <!-- Mobile header -->
+        <div id="mobile-header" class="flex h-18 items-center px-6 md:hidden">
+            <a
+                href={`${import.meta.env.BASE_URL}`}
+                class="font-[Bebas_Neue] text-4xl tracking-wider text-[#F0EDE4] transition-colors hover:text-[#F57C00]"
+                aria-label="Pinball Social Club home"
+            >
+                PSC<span class="text-[#F57C00]">.</span>
+            </a>
+
+            <button
+                id="mobile-nav-button"
+                type="button"
+                class="ml-auto border-2 border-[#F57C00] px-4 py-2 font-bold tracking-widest text-[#F0EDE4] transition-colors hover:bg-[#F57C00] hover:text-[#1E1E1E]"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+                aria-label="Open navigation menu"
+            >
+                <span class="open-mobile-nav">MENU +</span>
+                <span class="close-mobile-nav hidden">CLOSE ×</span>
+            </button>
         </div>
     </div>
+
+    <!-- Mobile navigation -->
     <div
         id="mobile-nav"
-        class="fixed inset-x-0 top-22 bottom-0 hidden h-screen overflow-y-auto overscroll-contain bg-white data-[visible=true]:block"
+        class="fixed inset-x-0 top-18 bottom-0 hidden overflow-y-auto overscroll-contain bg-[#1E1E1E] data-[visible=true]:block md:hidden"
+        data-visible="false"
     >
-        <div class="flex flex-col items-center gap-16">
-            <Nav navClass=" my-20 flex flex-col items-center gap-12 text-3xl" />
-            <Social />
+        <div
+            class="flex min-h-full flex-col items-center justify-center gap-12 px-6 py-12"
+        >
+            <Nav
+                navClass="flex flex-col items-center gap-8"
+                linkClass="text-4xl"
+            />
+
+            <div class="h-px w-24 bg-[#F57C00]"></div>
+
+            <Social
+                wrapperClass="flex items-center gap-8"
+                iconClass="h-7 w-7"
+            />
+
+            <p class="text-sm font-bold tracking-[0.3em] text-[#F57C00]">
+                PLAY • COMPETE • CONNECT
+            </p>
         </div>
     </div>
 </header>
+
 <script>
-    let mobileNavVisible = false;
+    const header = document.querySelector<HTMLElement>("#site-header");
 
-    const mobileNavButton = document.querySelector("#mobile-nav-button");
-    const mobileNavButtonElement = {
-        open: document.querySelector(".open-mobile-nav"),
-        close: document.querySelector(".close-mobile-nav"),
-    };
-    const updateMobileNavButton = () => {
-        Object.keys(mobileNavButtonElement).forEach((key) => {
-            mobileNavButtonElement[key].dataset.mobilenavopen =
-                String(mobileNavVisible);
-        });
-    };
+    const mobileNavButton =
+        document.querySelector<HTMLButtonElement>("#mobile-nav-button");
 
-    const mobileNavElement = document.querySelector("#mobile-nav");
-    mobileNavElement.setAttribute("aria-expanded", mobileNavVisible);
+    const mobileNav = document.querySelector<HTMLElement>("#mobile-nav");
 
-    const updateMobileNav = () => {
-        mobileNavElement.dataset.visible = String(mobileNavVisible);
+    const openText = document.querySelector(".open-mobile-nav");
+    const closeText = document.querySelector(".close-mobile-nav");
 
-        mobileNavButton?.setAttribute(
-            "aria-expanded",
-            String(mobileNavVisible),
+    if (header && mobileNavButton && mobileNav && openText && closeText) {
+        // Scroll configuration
+        const scrollThreshold = 10;
+        const hideAfter = 100;
+
+        let lastScrollY = Math.max(window.scrollY, 0);
+        let ticking = false;
+        let ownsScrollLock = false;
+
+        const isMenuOpen = () => {
+            return mobileNav.dataset.visible === "true";
+        };
+
+        // Header visibility
+        const showHeader = () => {
+            header.classList.remove("is-hidden");
+        };
+
+        const hideHeader = () => {
+            header.classList.add("is-hidden");
+        };
+
+        // Mobile navigation
+        const closeMenu = () => {
+            if (!isMenuOpen()) return;
+
+            mobileNav.dataset.visible = "false";
+
+            mobileNavButton.setAttribute("aria-expanded", "false");
+            mobileNavButton.setAttribute("aria-label", "Open navigation menu");
+
+            openText.classList.remove("hidden");
+            closeText.classList.add("hidden");
+
+            if (ownsScrollLock) {
+                document.body.classList.remove("overflow-hidden");
+                ownsScrollLock = false;
+            }
+
+            lastScrollY = Math.max(window.scrollY, 0);
+        };
+
+        const openMenu = () => {
+            showHeader();
+
+            mobileNav.dataset.visible = "true";
+
+            mobileNavButton.setAttribute("aria-expanded", "true");
+            mobileNavButton.setAttribute("aria-label", "Close navigation menu");
+
+            openText.classList.add("hidden");
+            closeText.classList.remove("hidden");
+
+            ownsScrollLock =
+                !document.body.classList.contains("overflow-hidden");
+
+            document.body.classList.add("overflow-hidden");
+        };
+
+        const toggleMenu = () => {
+            if (isMenuOpen()) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        };
+
+        // Scroll-aware header
+        const updateHeader = () => {
+            // Clamp scroll position to prevent overscroll issues.
+            const maxScrollY = Math.max(
+                document.documentElement.scrollHeight - window.innerHeight,
+                0,
+            );
+
+            const currentScrollY = Math.min(
+                Math.max(window.scrollY, 0),
+                maxScrollY,
+            );
+
+            const scrollDifference = currentScrollY - lastScrollY;
+
+            header.classList.toggle("is-scrolled", currentScrollY > 20);
+
+            // Keep navigation visible when the menu is open,
+            // the header has keyboard focus, or we're near the top.
+            if (
+                isMenuOpen() ||
+                header.matches(":focus-within") ||
+                currentScrollY <= hideAfter
+            ) {
+                showHeader();
+                lastScrollY = currentScrollY;
+                return;
+            }
+
+            // Ignore small scroll movements.
+            if (Math.abs(scrollDifference) < scrollThreshold) {
+                return;
+            }
+
+            if (scrollDifference > 0) {
+                hideHeader();
+            } else {
+                showHeader();
+            }
+
+            lastScrollY = currentScrollY;
+        };
+
+        // Scroll listener
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (ticking) return;
+
+                ticking = true;
+
+                window.requestAnimationFrame(() => {
+                    updateHeader();
+                    ticking = false;
+                });
+            },
+            { passive: true },
         );
 
-        document.body.classList.toggle("overflow-hidden", mobileNavVisible);
-    };
+        // Mobile menu button
+        mobileNavButton.addEventListener("click", toggleMenu);
 
-    mobileNavButton.addEventListener("click", () => {
-        mobileNavVisible = !mobileNavVisible;
-        updateMobileNavButton();
-        updateMobileNav();
-    });
+        // Close menu when navigating
+        mobileNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        // Reveal header when navigating with the keyboard
+        header.addEventListener("focusin", showHeader);
+
+        // Escape key
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && isMenuOpen()) {
+                closeMenu();
+                mobileNavButton.focus();
+            }
+        });
+
+        // Reset mobile menu when switching to desktop
+        const desktopMedia = window.matchMedia("(min-width: 768px)");
+
+        desktopMedia.addEventListener("change", (event) => {
+            if (event.matches) {
+                closeMenu();
+            }
+
+            showHeader();
+            lastScrollY = Math.max(window.scrollY, 0);
+        });
+
+        // Initialize header state
+        updateHeader();
+    }
 </script>
+
+<style>
+    #header-bar {
+        transition:
+            transform 250ms ease,
+            background-color 250ms ease,
+            box-shadow 250ms ease;
+    }
+
+    /* Hide header when scrolling down */
+    #site-header.is-hidden #header-bar {
+        transform: translateY(-100%);
+        box-shadow: none;
+    }
+
+    /* More opaque background when scrolling */
+    #site-header.is-scrolled #header-bar {
+        background-color: rgb(30 30 30 / 98%);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+    }
+
+    /* Keep keyboard navigation accessible */
+    #site-header:focus-within #header-bar {
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #header-bar {
+            transition: none;
+        }
+    }
+</style>

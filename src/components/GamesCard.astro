@@ -1,14 +1,125 @@
 ---
-const { game } = Astro.props;
+interface Props {
+    game: {
+        name: string;
+        manufacturer?: string | null;
+        year?: number | string | null;
+    };
+    index: number;
+}
+
+const { game, index } = Astro.props;
+
+const manufacturer = game.manufacturer?.trim() ?? "";
+const year = game.year ?? "";
 ---
 
-<div class="rounded-2xl bg-gray-400 p-3">
-    <div>
-        <div>
-            <span class="font-bold"> {game.name}</span>
-        </div>
-        <div>
-            <span class="font-light">({game.manufacturer}, {game.year})</span>
-        </div>
+<li
+    class="game-card"
+    data-game-card
+    data-name={game.name}
+    data-manufacturer={manufacturer}
+    data-year={year}
+>
+    <!-- Machine Number -->
+    <span data-game-number class="game-number" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+    </span>
+
+    <!-- Machine Information -->
+    <div class="min-w-0 flex-1">
+        <h3 class="game-title text-2xl md:text-3xl">
+            {game.name}
+        </h3>
+
+        {
+            manufacturer && (
+                <p class="text-arcade-muted mt-1 text-sm">{manufacturer}</p>
+            )
+        }
     </div>
-</div>
+
+    <!-- Release Year -->
+    {year !== "" && <span class="year-badge">{year}</span>}
+</li>
+
+<style>
+    .game-card {
+        --card-accent: #2a9ddf;
+
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-width: 0;
+        padding: 1.25rem;
+        background: #252525;
+        border: 1px solid #555;
+        border-left: 5px solid var(--card-accent);
+        box-shadow: 4px 4px 0 #101010;
+        transition:
+            border-color 150ms ease,
+            background-color 150ms ease;
+    }
+
+    .game-card:nth-child(even of :not([hidden])) {
+        --card-accent: #f57c00;
+    }
+
+    .game-card:hover {
+        background: #2c2c2c;
+    }
+
+    .game-card[hidden] {
+        display: none;
+    }
+
+    .game-number {
+        flex-shrink: 0;
+        min-width: 2ch;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 2rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        color: rgb(240 237 228 / 30%);
+    }
+
+    .game-title {
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-weight: 900;
+        line-height: 1.05;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+    }
+
+    .year-badge {
+        flex-shrink: 0;
+        padding: 0.4rem 0.6rem;
+        background: #eae2ce;
+        color: #141414;
+        font-size: 0.8rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 400px) {
+        .game-card {
+            gap: 0.75rem;
+            padding: 1rem 0.75rem;
+        }
+
+        .game-number {
+            font-size: 1.5rem;
+        }
+
+        .year-badge {
+            padding: 0.35rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .game-card {
+            transition: none;
+        }
+    }
+</style>

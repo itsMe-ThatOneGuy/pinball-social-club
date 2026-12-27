@@ -1,99 +1,600 @@
 ---
+const passes = [
+    { price: 5, duration: "1/2 Hour Pass" },
+    { price: 8, duration: "1 Hour Pass" },
+    { price: 12, duration: "2 Hour Pass" },
+    { price: 20, duration: "Day Pass" },
+];
 
+const features = [
+    {
+        number: "01",
+        icon: "★",
+        title: "Tournaments",
+        description: "Put your skills to the test in our monthly tournaments.",
+    },
+    {
+        number: "02",
+        icon: "ϟ",
+        title: "League Nights",
+        description: "Meet other players and compete in our weekly leagues.",
+    },
+    {
+        number: "03",
+        icon: "✦",
+        title: "Leaderboard",
+        description: "Chase the high score on our Stern leaderboard.",
+    },
+];
+
+const directions =
+    "https://www.google.com/maps/search/?api=1&query=406+Miller+Rd+Willard+MO+65781";
+
+const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 ---
 
-<section class="mx-2">
-    <div class="mt-10">
+<section class="about-page bg-arcade-dark text-arcade-cream overflow-hidden">
+    <!-- Introduction -->
+    <section class="mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36">
+        <!-- Location -->
         <div
-            class="mx-auto flex max-w-2xl justify-center rounded-2xl bg-blue-300 py-5 text-center text-5xl"
+            class="location-strip mb-16 flex flex-col items-center justify-between gap-6 py-6 text-center sm:flex-row sm:text-left md:mb-20"
         >
-            <h1>406 Miller Rd,<br />Willard, MO 65781</h1>
+            <div class="flex flex-col items-center gap-4 sm:flex-row">
+                <!-- Location Icon -->
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="text-arcade-orange size-10 shrink-0 md:size-12"
+                    aria-hidden="true"
+                >
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+
+                <div>
+                    <p class="eyebrow text-arcade-blue mb-2">
+                        Find us in Willard
+                    </p>
+
+                    <address
+                        class="text-xl font-bold uppercase not-italic sm:text-2xl md:text-3xl"
+                    >
+                        406 Miller Rd,
+                        <br />
+                        Willard, MO 65781
+                    </address>
+                </div>
+            </div>
+
+            <a
+                href={directions}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="arcade-button shrink-0"
+            >
+                Get Directions ↗
+            </a>
         </div>
-        <div
-            class="mx-auto max-w-xl rounded-b-2xl border border-blue-300 bg-blue-100 p-5"
+
+        <!-- About the Club -->
+        <div class="grid items-center gap-12 md:grid-cols-2">
+            <div>
+                <p class="eyebrow text-arcade-blue">Welcome to the club / 01</p>
+
+                <h2
+                    class="display-heading mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
+                >
+                    Good Times.
+                    <span class="text-arcade-orange block"> Great Games. </span>
+                </h2>
+
+                <div class="bg-arcade-blue my-8 h-1 w-24"></div>
+
+                <p
+                    class="text-arcade-muted max-w-xl text-lg leading-relaxed md:text-xl"
+                >
+                    Your one-stop location for freeplay pinball fun! Whether you
+                    want to prove your skills or just hang out, there's pinball
+                    here for everyone.
+                </p>
+            </div>
+
+            <!-- Venue Photo -->
+            <div class="photo-frame relative mx-auto w-full max-w-lg">
+                <div
+                    class="photo-placeholder grid aspect-4/3 place-items-center"
+                >
+                    <div class="text-center">
+                        <span class="text-arcade-orange text-7xl"> ✦ </span>
+
+                        <p class="eyebrow mt-4">Pinball Social Club</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-arcade-orange text-arcade-black px-4 py-3 text-center font-black tracking-widest uppercase"
+                >
+                    All Machines on Freeplay
+                </div>
+            </div>
+        </div>
+
+        <!-- Party Rentals -->
+        <aside
+            class="party-rental text-arcade-black mt-16 grid items-center gap-6 p-6 md:mt-20 md:grid-cols-[auto_1fr_auto] md:gap-8 md:p-8"
+            aria-labelledby="party-rental-title"
         >
-            <h2 class="text-xl">
-                Your one stop location for freeplay Pinball fun! With monthly
-                tournaments, weekly league nights, and a Stern leaderboard;
-                Whether you want to prove your skills, or just hangout, there's
-                pinball here for everyone!
-            </h2>
+            <!-- Decorative Party Ticket -->
+            <div
+                class="party-decoration flex flex-col items-center justify-center gap-3"
+                aria-hidden="true"
+            >
+                <span class="text-2xl text-[#155a80]">✦</span>
+
+                <div class="party-ticket">
+                    <span class="display-heading text-2xl leading-none">
+                        Party
+                        <span class="block">Time!</span>
+                    </span>
+                </div>
+
+                <span class="text-2xl text-[#155a80]">ϟ</span>
+            </div>
+
+            <!-- Rental Information -->
+            <div class="text-center md:text-left">
+                <p class="eyebrow text-[#155a80]">Party Rentals</p>
+
+                <h2
+                    id="party-rental-title"
+                    class="display-heading mt-3 text-4xl leading-[0.95] sm:text-5xl"
+                >
+                    Let the Good Times
+                    <span class="block text-[#ad4b00]">Roll.</span>
+                </h2>
+
+                <p class="mt-4 max-w-lg text-base leading-relaxed md:text-lg">
+                    Birthdays, celebrations, or just getting together with
+                    friends — make your next party a little more pinball!
+                    Contact us to learn more about party rentals and
+                    availability.
+                </p>
+            </div>
+
+            <!-- Rental Inquiry -->
+            <div class="flex justify-center">
+                <a href={partyContactUrl} class="arcade-button party-button">
+                    Inquire Today ↗
+                </a>
+            </div>
+        </aside>
+
+        <!-- Club Features -->
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+            {
+                features.map((feature) => (
+                    <article class="feature-card relative p-6 md:p-8">
+                        <span class="text-arcade-muted absolute top-3 right-4 text-sm font-bold">
+                            / {feature.number}
+                        </span>
+
+                        <span
+                            aria-hidden="true"
+                            class="feature-icon block text-5xl"
+                        >
+                            {feature.icon}
+                        </span>
+
+                        <h2 class="display-heading mt-5 text-3xl">
+                            {feature.title}
+                        </h2>
+
+                        <p class="text-arcade-muted mt-3 leading-relaxed">
+                            {feature.description}
+                        </p>
+                    </article>
+                ))
+            }
         </div>
+    </section>
+
+    <!-- Decorative Divider -->
+    <div class="arcade-divider" aria-hidden="true">
+        <span>ϟ</span>
+        <span>✦</span>
+        <span>ϟ</span>
     </div>
 
-    <section class="px-4 py-12">
-        <div class="mx-auto max-w-2xl">
-            <div class="mb-10">
-                <h1 class="text-center text-5xl font-bold uppercase">
-                    Pricing
-                </h1>
+    <!-- Pricing -->
+    <section class="pricing-section text-arcade-black relative">
+        <div
+            class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
+        >
+            <div>
+                <p class="eyebrow text-[#155a80]">Choose your play time / 02</p>
 
-                <p class="mt-4 text-xl">
+                <h2
+                    class="display-heading mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
+                >
+                    No Coins.
+                    <span class="block text-[#ad4b00]"> Just Play. </span>
+                </h2>
+
+                <p class="mt-6 max-w-md text-lg leading-relaxed md:text-xl">
                     No coins necessary, all machines are on Freeplay! You just
                     pay for the amount of time you want to play!
                 </p>
-            </div>
-        </div>
-        <div class="mx-auto w-fit space-y-3">
-            <div class="flex items-center gap-6 text-3xl font-bold uppercase">
-                <div
-                    class="flex size-24 shrink-0 items-center justify-center rounded-full bg-orange-500"
-                >
-                    $5
+
+                <div class="pricing-stamp mt-8 inline-block">
+                    ✦ Freeplay Pricing ✦
                 </div>
-                <div>1/2 Hour Pass</div>
             </div>
 
-            <div class="mx-auto max-w-xl space-y-3">
-                <div
-                    class="flex items-center gap-6 text-3xl font-bold uppercase"
-                >
-                    <div
-                        class="flex size-24 shrink-0 items-center justify-center rounded-full bg-orange-500"
-                    >
-                        $8
-                    </div>
-                    <div>1 Hour Pass</div>
-                </div>
-                <div class="mx-auto max-w-xl space-y-3">
-                    <div
-                        class="flex items-center gap-6 text-3xl font-bold uppercase"
-                    >
-                        <div
-                            class="flex size-24 shrink-0 items-center justify-center rounded-full bg-orange-500"
-                        >
-                            $12
-                        </div>
-                        <div>2 Hour Pass</div>
-                    </div>
-                    <div class="mx-auto max-w-xl space-y-3">
-                        <div
-                            class="flex items-center gap-6 text-3xl font-bold uppercase"
-                        >
-                            <div
-                                class="flex size-24 shrink-0 items-center justify-center rounded-full bg-orange-500"
-                            >
-                                $20
+            <ul class="space-y-6">
+                {
+                    passes.map(({ price, duration }) => (
+                        <li class="flex items-center gap-5 md:gap-7">
+                            <div class="price-bumper size-20 shrink-0 md:size-28">
+                                <div class="price-bumper-inner">
+                                    <span class="display-heading text-3xl md:text-4xl">
+                                        ${price}
+                                    </span>
+                                </div>
                             </div>
-                            <div>Day Pass</div>
-                        </div>
-                    </div>
-                </div>
+
+                            <div class="flex-1">
+                                <p class="display-heading text-2xl sm:text-3xl lg:text-4xl">
+                                    {duration}
+                                </p>
+
+                                <div class="price-line mt-3" />
+                            </div>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+    <!-- Hours -->
+    <section class="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
+        <p class="eyebrow text-arcade-blue">Power on / 03</p>
+
+        <h2 class="display-heading mt-4 text-5xl md:text-7xl">When to Play</h2>
+
+        <div class="scoreboard mt-10">
+            <div class="scoreboard-label">
+                <span></span>
+                Club Hours
+                <span></span>
+            </div>
+
+            <p class="scoreboard-time mt-5">3–9 PM</p>
+
+            <div
+                class="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-bold tracking-wider uppercase md:text-lg"
+            >
+                <span>Tuesday</span>
+                <span class="text-arcade-blue">✦</span>
+                <span>Thursday</span>
+                <span class="text-arcade-blue">✦</span>
+                <span>Friday</span>
             </div>
         </div>
     </section>
 
-    <section class="px-4 py-12 font-bold">
-        <div class="mx-auto max-w-2xl">
-            <div class="mb-10 text-center">
-                <h1 class="text-5xl uppercase">Hours</h1>
-            </div>
+    <!-- Closing CTA -->
+    <section class="closing-section relative px-6 pt-12 pb-28 text-center">
+        <div class="text-arcade-blue mb-6 text-4xl" aria-hidden="true">
+            ✦ ϟ ✦
         </div>
-        <div class="mx-auto w-fit space-y-4">
-            <div class="flex flex-col items-center text-xl md:text-3xl">
-                <p>Tuesday * Thursday * Friday</p>
-                <p class="mt-2">3-9PM</p>
-            </div>
-        </div>
+
+        <h2 class="display-heading text-5xl md:text-7xl">
+            Ready to
+            <span class="text-arcade-orange">Play?</span>
+        </h2>
+
+        <p class="text-arcade-muted mx-auto mt-5 max-w-lg text-lg">
+            Grab a pass, pick a machine, and come experience the Pinball Social
+            Club.
+        </p>
+
+        <a
+            href={directions}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arcade-button mt-8"
+        >
+            Come Visit the Club ↗
+        </a>
     </section>
 </section>
+
+<style>
+    .about-page {
+        background-image: repeating-linear-gradient(
+            117deg,
+            transparent 0 5px,
+            rgb(255 255 255 / 1%) 5px 6px
+        );
+    }
+
+    .display-heading {
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+    }
+
+    .eyebrow {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+    }
+
+    .arcade-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.75rem;
+        background: #f57c00;
+        color: #141414;
+        border: 2px solid #141414;
+        box-shadow: 4px 4px 0 #f0ede4;
+        font-weight: 900;
+        text-transform: uppercase;
+        transition:
+            transform 150ms ease,
+            box-shadow 150ms ease;
+    }
+
+    .arcade-button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #f0ede4;
+    }
+
+    .arcade-button:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #f0ede4;
+    }
+
+    .arcade-button:focus-visible {
+        outline: 3px solid #2a9ddf;
+        outline-offset: 6px;
+    }
+
+    .photo-frame {
+        padding: 8px;
+        border: 2px solid #f57c00;
+        background: #141414;
+        box-shadow: 8px 8px 0 #2a9ddf;
+        transform: rotate(2deg);
+    }
+
+    .photo-placeholder {
+        background: radial-gradient(ellipse at center, #24495d, #141414 80%);
+    }
+
+    .location-strip {
+        border-block: 2px solid #2a9ddf;
+    }
+
+    .feature-card {
+        background: #252525;
+        border: 1px solid #555;
+        border-top: 4px solid #f57c00;
+        box-shadow: 4px 4px 0 #141414;
+    }
+
+    .feature-card:nth-child(even) {
+        border-top-color: #2a9ddf;
+    }
+
+    .feature-icon {
+        color: #f57c00;
+    }
+
+    .feature-card:nth-child(even) .feature-icon {
+        color: #2a9ddf;
+    }
+
+    .arcade-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: #f0ede4;
+        font-size: 2rem;
+        padding: 0 1.5rem 2rem;
+    }
+
+    .arcade-divider::before,
+    .arcade-divider::after {
+        content: "";
+        flex: 1;
+        height: 4px;
+        background: linear-gradient(to right, #f57c00 70%, #2a9ddf 70%);
+    }
+
+    .arcade-divider span:nth-child(odd) {
+        color: #2a9ddf;
+    }
+
+    .pricing-section {
+        background-color: #eae2ce;
+        background-image: radial-gradient(
+            rgb(20 20 20 / 7%) 1px,
+            transparent 1px
+        );
+        background-size: 5px 5px;
+        border-block: 6px solid #f57c00;
+    }
+
+    .pricing-stamp {
+        border: 3px solid #141414;
+        padding: 0.5rem 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transform: rotate(-3deg);
+    }
+
+    .price-bumper {
+        display: grid;
+        place-items: center;
+        padding: 10px;
+        border-radius: 50%;
+        border: 3px solid #141414;
+        background: repeating-conic-gradient(
+            #f57c00 0deg 18deg,
+            #141414 18deg 22.5deg
+        );
+        box-shadow:
+            0 0 0 2px #f0ede4,
+            0 5px 0 rgb(20 20 20 / 25%);
+    }
+
+    .price-bumper-inner {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        border: 2px solid #f0ede4;
+        border-radius: 50%;
+        background: #141414;
+        color: #f0ede4;
+    }
+
+    .price-line {
+        height: 3px;
+        background: linear-gradient(to right, #f57c00 0% 20%, #141414 20% 100%);
+    }
+
+    .scoreboard {
+        padding: 2.5rem 1rem;
+        border: 3px solid #2a9ddf;
+        background: #101010;
+        box-shadow:
+            inset 0 0 0 6px #141414,
+            inset 0 0 0 8px #f57c00,
+            6px 6px 0 #141414;
+    }
+
+    .scoreboard-label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        color: #2a9ddf;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+    }
+
+    .scoreboard-label span {
+        width: 2rem;
+        height: 2px;
+        background: #2a9ddf;
+    }
+
+    .scoreboard-time {
+        font-family: "DSEG7 Classic", monospace;
+        font-size: clamp(2.75rem, 8vw, 6rem);
+        font-weight: 700;
+        line-height: 1.2;
+        color: #f57c00;
+        text-shadow: 0 0 20px rgb(245 124 0 / 40%);
+    }
+
+    .closing-section {
+        background: radial-gradient(
+            ellipse at bottom,
+            rgb(42 157 223 / 10%),
+            transparent 70%
+        );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .arcade-button {
+            transition: none;
+        }
+    }
+
+    .party-rental {
+        position: relative;
+        background-color: #eae2ce;
+        background-image: radial-gradient(
+            rgb(20 20 20 / 7%) 1px,
+            transparent 1px
+        );
+        background-size: 5px 5px;
+        border-block: 5px solid #f57c00;
+        box-shadow: 6px 6px 0 #141414;
+    }
+
+    /* Ticket cutouts */
+    .party-rental::before,
+    .party-rental::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-arcade-dark);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .party-rental::before {
+        left: -10px;
+    }
+
+    .party-rental::after {
+        right: -10px;
+    }
+
+    .party-decoration {
+        padding: 1rem;
+    }
+
+    .party-ticket {
+        padding: 0.75rem 1rem;
+        background: #f57c00;
+        border: 2px solid #141414;
+        outline: 1px solid #141414;
+        outline-offset: -6px;
+        text-align: center;
+        transform: rotate(-8deg);
+        box-shadow: 3px 3px 0 rgb(20 20 20 / 25%);
+    }
+
+    .party-button {
+        white-space: nowrap;
+        box-shadow: 4px 4px 0 #141414;
+    }
+
+    .party-button:hover {
+        box-shadow: 6px 6px 0 #141414;
+    }
+
+    .party-button:active {
+        box-shadow: 1px 1px 0 #141414;
+    }
+
+    @media (min-width: 768px) {
+        .party-decoration {
+            align-self: stretch;
+            padding-right: 2rem;
+            border-right: 2px dashed rgb(20 20 20 / 25%);
+        }
+    }
+</style>
