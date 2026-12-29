@@ -1,5 +1,6 @@
 ---
 import ArcadeButton from "./ui/ArcadeButton.astro";
+import SectionDivider from "./ui/SectionDivider.astro";
 
 const passes = [
     { price: 5, duration: "1/2 Hour Pass" },
@@ -207,11 +208,7 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
     </section>
 
     <!-- Decorative Divider -->
-    <div class="arcade-divider" aria-hidden="true">
-        <span>ϟ</span>
-        <span>✦</span>
-        <span>ϟ</span>
-    </div>
+    <SectionDivider class="px-6 pb-8" />
 
     <!-- Pricing -->
     <section
@@ -353,27 +350,6 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
     }
 
     .feature-card:nth-child(even) .feature-icon {
-        color: #2a9ddf;
-    }
-
-    .arcade-divider {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        color: #f0ede4;
-        font-size: 2rem;
-        padding: 0 1.5rem 2rem;
-    }
-
-    .arcade-divider::before,
-    .arcade-divider::after {
-        content: "";
-        flex: 1;
-        height: 4px;
-        background: linear-gradient(to right, #f57c00 70%, #2a9ddf 70%);
-    }
-
-    .arcade-divider span:nth-child(odd) {
         color: #2a9ddf;
     }
 

@@ -1,0 +1,23 @@
+---
+interface Props {
+    variant?: "default" | "simple";
+    class?: string;
+}
+
+const { variant = "default", class: className } = Astro.props;
+---
+
+<div
+    class:list={["flex items-center gap-4 text-[1.75rem]", className]}
+    aria-hidden="true"
+>
+    <div class="accent-line flex-1"></div>
+
+    {variant === "default" && <span class="text-arcade-blue">ϟ</span>}
+
+    <span class="text-arcade-cream">✦</span>
+
+    {variant === "default" && <span class="text-arcade-blue">ϟ</span>}
+
+    <div class="accent-line flex-1"></div>
+</div>

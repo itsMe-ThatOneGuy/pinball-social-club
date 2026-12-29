@@ -90,7 +90,7 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
                                     </h2>
 
                                     <div
-                                        class="month-line"
+                                        class="accent-line flex-1"
                                         aria-hidden="true"
                                     />
 
@@ -519,12 +519,6 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
         display: flex;
         align-items: center;
         gap: 1rem;
-    }
-
-    .month-line {
-        flex: 1;
-        height: 3px;
-        background: linear-gradient(to right, #f57c00 75%, #2a9ddf 75%);
     }
 
     .empty-calendar {
