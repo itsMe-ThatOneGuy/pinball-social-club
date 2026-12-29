@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
+import ImageFrame from "./ui/ImageFrame.astro";
+
 interface Props {
     event: CollectionEntry<"events">["data"];
     index: number;
@@ -24,32 +26,15 @@ const number = String(index + 1).padStart(2, "0");
     <!-- Event Image -->
     {
         event.thumbnail && (
-            <div
-                class:list={[
-                    "event-image-frame relative",
-                    reversed && "md:order-2",
-                ]}
-            >
-                <div class="aspect-4/3 overflow-hidden">
-                    <Image
-                        src={event.thumbnail}
-                        alt=""
-                        class="h-full w-full object-cover"
-                        loading="lazy"
-                    />
-                </div>
-
-                <!-- Decorative Corner -->
-                <span
-                    class="image-corner"
-                    aria-hidden="true"
-                >
-                    ✦
-                </span>
-            </div>
+            <ImageFrame accent={reversed ? "blue" : "orange"} class="w-full">
+                <Image
+                    src={event.thumbnail}
+                    alt={event.title}
+                    class="block aspect-4/3 w-full object-cover"
+                />
+            </ImageFrame>
         )
     }
-
     <!-- Event Information -->
     <div
         class:list={[
@@ -58,18 +43,13 @@ const number = String(index + 1).padStart(2, "0");
             !event.thumbnail && "mx-auto w-full max-w-3xl",
         ]}
     >
-        <div
-            class="event-number"
-            aria-hidden="true"
-        >
+        <div class="event-number" aria-hidden="true">
             {number} /
         </div>
 
         {
             event.frequency && (
-                <p class="frequency-label mt-2 mb-4">
-                    {event.frequency}
-                </p>
+                <p class="frequency-label mt-2 mb-4">{event.frequency}</p>
             )
         }
 
@@ -77,12 +57,9 @@ const number = String(index + 1).padStart(2, "0");
             {event.title}
         </h3>
 
-        <div
-            class="event-accent my-6"
-            aria-hidden="true"
-        ></div>
+        <div class="event-accent my-6" aria-hidden="true"></div>
 
-        <div class="event-body text-lg leading-relaxed text-arcade-muted">
+        <div class="event-body text-arcade-muted text-lg leading-relaxed">
             <slot />
         </div>
     </div>

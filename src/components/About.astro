@@ -1,8 +1,13 @@
 ---
+import { Image } from "astro:assets";
+
 import ArcadeButton from "./ui/ArcadeButton.astro";
 import SectionDivider from "./ui/SectionDivider.astro";
 import SectionHeading from "./ui/SectionHeading.astro";
 import Callout from "./ui/Callout.astro";
+import ImageFrame from "./ui/ImageFrame.astro";
+
+import venuePhoto from "../assets/psc-fam.jpg";
 
 const passes = [
     { price: 5, duration: "1/2 Hour Pass" },
@@ -95,23 +100,17 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
             />
 
             <!-- Venue Photo -->
-            <div class="photo-frame relative mx-auto w-full max-w-lg">
-                <div
-                    class="photo-placeholder grid aspect-4/3 place-items-center"
-                >
-                    <div class="text-center">
-                        <span class="text-arcade-orange text-7xl"> ✦ </span>
-
-                        <p class="eyebrow mt-4">Pinball Social Club</p>
-                    </div>
-                </div>
-
-                <div
-                    class="bg-arcade-orange text-arcade-black px-4 py-3 text-center font-black tracking-widest uppercase"
-                >
-                    All Machines on Freeplay
-                </div>
-            </div>
+            <ImageFrame
+                tilted
+                caption="Fun For the Entire Family"
+                class="mx-auto w-full max-w-lg"
+            >
+                <Image
+                    src={venuePhoto}
+                    alt=""
+                    class="block aspect-4/3 w-full object-cover"
+                />
+            </ImageFrame>
         </div>
 
         <!-- Party Rentals -->
@@ -292,16 +291,12 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 </section>
 
 <style>
-    .photo-frame {
-        padding: 8px;
-        border: 2px solid #f57c00;
-        background: #141414;
-        box-shadow: 8px 8px 0 #2a9ddf;
-        transform: rotate(2deg);
-    }
-
     .photo-placeholder {
-        background: radial-gradient(ellipse at center, #24495d, #141414 80%);
+        background: radial-gradient(
+            ellipse at center,
+            #24495d,
+            var(--color-arcade-black) 80%
+        );
     }
 
     .location-strip {

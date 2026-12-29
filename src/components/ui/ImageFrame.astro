@@ -1,0 +1,83 @@
+---
+interface Props {
+    accent?: "orange" | "blue";
+    tilted?: boolean;
+    caption?: string;
+    class?: string;
+}
+
+const {
+    accent = "orange",
+    tilted = false,
+    caption,
+    class: className,
+} = Astro.props;
+---
+
+<figure
+    class:list={[
+        "image-frame relative",
+        `accent-${accent}`,
+        tilted && "tilted",
+        className,
+    ]}
+>
+    <slot />
+
+    {caption && <figcaption class="frame-caption">{caption}</figcaption>}
+
+    {
+        !tilted && (
+            <span class="frame-decoration" aria-hidden="true">
+                ✦
+            </span>
+        )
+    }
+</figure>
+
+<style>
+    .image-frame {
+        --frame-accent: var(--color-arcade-orange);
+        --frame-secondary: var(--color-arcade-blue);
+
+        padding: 8px;
+        border: 2px solid var(--color-arcade-cream);
+        background: var(--color-arcade-black);
+        box-shadow: 8px 8px 0 var(--frame-accent);
+    }
+
+    .accent-blue {
+        --frame-accent: var(--color-arcade-blue);
+        --frame-secondary: var(--color-arcade-orange);
+
+        box-shadow: -8px 8px 0 var(--frame-accent);
+    }
+
+    .tilted {
+        border-color: var(--frame-accent);
+        box-shadow: 8px 8px 0 var(--frame-secondary);
+        transform: rotate(2deg);
+    }
+
+    .frame-caption {
+        padding: 0.75rem 1rem;
+        background: var(--frame-accent);
+        color: var(--color-arcade-black);
+        text-align: center;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .frame-decoration {
+        position: absolute;
+        top: -1rem;
+        right: -1rem;
+        color: var(--frame-secondary);
+        font-size: 3rem;
+        line-height: 1;
+        transform: rotate(8deg);
+        pointer-events: none;
+        user-select: none;
+    }
+</style>
