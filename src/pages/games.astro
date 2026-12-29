@@ -4,6 +4,7 @@ import GameCard from "../components/GamesCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro"
 import PageHeading from "../components/ui/PageHeading.astro";
 import LineHeading from "../components/ui/LineHeading.astro";
+import Callout from "../components/ui/Callout.astro"
 
 interface Game {
     name: string;
@@ -361,40 +362,21 @@ const pricingUrl = `${baseUrl}/#pricing`;
         </div>
 
         <!-- Freeplay CTA -->
-        <section class="freeplay-section texture-paper text-arcade-black px-6 pb-28 pt-16 text-center md:pt-24">
-            <div
-                class="text-4xl text-arcade-ink-blue"
-                aria-hidden="true"
-            >
-                ✦ ϟ ✦
-            </div>
-
-            <p class="eyebrow mt-5 text-arcade-ink-blue">
-                No Quarters. No Tokens.
-            </p>
-
-            <h2 class="display-heading mt-5 text-5xl leading-none md:text-7xl">
-                Just One More
-                <span class="block text-arcade-ink-orange">
-                    Game.
-                </span>
-            </h2>
-
-            <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed">
-                Every machine is on freeplay.
-                Grab a time pass, pick your favorite
-                machine, and play to your heart's content.
-            </p>
-
+        <Callout
+            eyebrow="No Quarters. No Tokens."
+            title="Just One More"
+            accent="Game."
+            description="Every machine is on freeplay. Grab a time pass, pick your favorite machine, and play to your heart's content."
+            surface="light"
+        >
             <ArcadeButton
                 href={pricingUrl}
-                    class="mt-8"
-                    surface="light"
+                surface="light"
             >
                 View Pricing
                 <span aria-hidden="true">→</span>
             </ArcadeButton>
-        </section>
+        </Callout>
     </section>
 </BaseLayout>
 <script>
@@ -718,11 +700,4 @@ const pricingUrl = `${baseUrl}/#pricing`;
         padding-top: 1.5rem;
         border-top: 1px dashed #666;
     }
-
-    /* Closing Section */
-
-    .freeplay-section {
-        border-top: 5px solid #f57c00;
-    }
-
 </style>

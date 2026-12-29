@@ -1,0 +1,94 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+    eyebrow?: string;
+    title: string;
+    accent?: string;
+    accentInline?: boolean;
+    description?: string;
+    surface?: "dark" | "light";
+    variant?: "full" | "contained";
+    class?: string;
+}
+
+const {
+    eyebrow,
+    title,
+    accent,
+    accentInline = false,
+    description,
+    surface = "dark",
+    variant = "full",
+    class: className,
+} = Astro.props;
+
+const isLight = surface === "light";
+const isContained = variant === "contained";
+---
+
+<section
+    class:list={[
+        "callout px-6 text-center",
+        isLight ? "surface-light texture-paper" : "surface-dark",
+        isContained ? "contained py-10 md:py-14" : "full pt-16 pb-28 md:pt-24",
+        className,
+    ]}
+>
+    <div
+        class:list={[
+            "mb-5 text-4xl",
+            isLight ? "text-arcade-ink-blue" : "text-arcade-blue",
+        ]}
+        aria-hidden="true"
+    >
+        ✦ ϟ ✦
+    </div>
+
+    <SectionHeading
+        {eyebrow}
+        {title}
+        {accent}
+        {accentInline}
+        {description}
+        {surface}
+        size={isContained ? "compact" : "default"}
+        align="center"
+    />
+
+    {
+        Astro.slots.has("default") && (
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <slot />
+            </div>
+        )
+    }
+</section>
+
+<style>
+    .surface-dark {
+        background:
+            radial-gradient(
+                ellipse at bottom,
+                rgb(42 157 223 / 12%),
+                transparent 70%
+            ),
+            var(--color-arcade-black);
+
+        border-top: 2px solid var(--color-arcade-blue);
+    }
+
+    .surface-light {
+        color: var(--color-arcade-black);
+        border-top: 5px solid var(--color-arcade-orange);
+    }
+
+    .contained {
+        border: 2px solid var(--color-arcade-blue);
+        box-shadow: var(--shadow-arcade-lg);
+    }
+
+    .contained.surface-light {
+        border-color: var(--color-arcade-orange);
+    }
+</style>

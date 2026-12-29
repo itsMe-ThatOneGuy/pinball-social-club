@@ -2,6 +2,7 @@
 import ArcadeButton from "./ui/ArcadeButton.astro";
 import SectionDivider from "./ui/SectionDivider.astro";
 import SectionHeading from "./ui/SectionHeading.astro";
+import Callout from "./ui/Callout.astro";
 
 const passes = [
     { price: 5, duration: "1/2 Hour Pass" },
@@ -278,25 +279,16 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
     </section>
 
     <!-- Closing CTA -->
-    <section class="closing-section relative px-6 pt-12 pb-28 text-center">
-        <div class="text-arcade-blue mb-6 text-4xl" aria-hidden="true">
-            ✦ ϟ ✦
-        </div>
-
-        <h2 class="display-heading text-5xl md:text-7xl">
-            Ready to
-            <span class="text-arcade-orange">Play?</span>
-        </h2>
-
-        <p class="text-arcade-muted mx-auto mt-5 max-w-lg text-lg">
-            Grab a pass, pick a machine, and come experience the Pinball Social
-            Club.
-        </p>
-
-        <ArcadeButton href={directions} external class="mt-8">
+    <Callout
+        title="Ready to"
+        accent="Play?"
+        accentInline
+        description="Grab a pass, pick a machine, and come experience the Pinball Social Club."
+    >
+        <ArcadeButton href={directions} external>
             Come Visit the Club ↗
         </ArcadeButton>
-    </section>
+    </Callout>
 </section>
 
 <style>
@@ -415,14 +407,6 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
         line-height: 1.2;
         color: #f57c00;
         text-shadow: 0 0 20px rgb(245 124 0 / 40%);
-    }
-
-    .closing-section {
-        background: radial-gradient(
-            ellipse at bottom,
-            rgb(42 157 223 / 10%),
-            transparent 70%
-        );
     }
 
     .party-rental {

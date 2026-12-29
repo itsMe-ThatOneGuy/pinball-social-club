@@ -4,7 +4,7 @@ import EventCard from "../components/EventCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
 import PageHeading from "../components/ui/PageHeading.astro";
 import SectionDivider from "../components/ui/SectionDivider.astro";
-import LineHeading from "../components/ui/LineHeading.astro";
+import Callout from "../components/ui/Callout.astro";
 
 import { getCollection, render } from "astro:content";
 
@@ -119,30 +119,17 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
         </div>
 
         <!-- Closing Calendar CTA -->
-        <section class="closing-section px-6 pt-16 pb-28 text-center md:pt-24">
-            <div class="text-arcade-blue mb-5 text-4xl" aria-hidden="true">
-                ✦ ϟ ✦
-            </div>
-
-            <p class="eyebrow text-arcade-blue">Your Next Game Awaits</p>
-
-            <h2 class="display-heading mt-5 text-5xl leading-none md:text-7xl">
-                See You at
-                <span class="text-arcade-orange block"> The Club. </span>
-            </h2>
-
-            <p
-                class="text-arcade-muted mx-auto mt-6 max-w-lg text-lg leading-relaxed"
-            >
-                Ready to join the fun? Check out our calendar for upcoming
-                tournaments, league nights, and other events.
-            </p>
-
-            <ArcadeButton href={calendarUrl} class="mt-8">
+        <Callout
+            eyebrow="Your Next Game Awaits"
+            title="See You at"
+            accent="The Club."
+            description="Ready to join the fun? Check out our calendar for upcoming tournaments, league nights, and other events."
+        >
+            <ArcadeButton href={calendarUrl}>
                 Explore the Calendar
                 <span aria-hidden="true">→</span>
             </ArcadeButton>
-        </section>
+        </Callout>
     </section>
 </BaseLayout>
 
@@ -150,17 +137,5 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
     .calendar-callout {
         border-left: 6px solid #f57c00;
         box-shadow: 6px 6px 0 #101010;
-    }
-
-    .closing-section {
-        background:
-            radial-gradient(
-                ellipse at bottom,
-                rgb(42 157 223 / 12%),
-                transparent 70%
-            ),
-            #141414;
-
-        border-top: 2px solid #2a9ddf;
     }
 </style>

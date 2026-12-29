@@ -6,9 +6,10 @@ interface Props {
     description?: string;
     surface?: "dark" | "light";
     align?: "left" | "center";
-    size?: "default" | "large";
+    size?: "compact" | "default" | "large";
     divider?: boolean;
     class?: string;
+    accentInline?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
     size = "default",
     divider = false,
     class: className,
+    accentInline = false,
 } = Astro.props;
 
 const isLight = surface === "light";
@@ -37,6 +39,7 @@ const colors = {
 };
 
 const sizes = {
+    compact: "text-4xl md:text-5xl",
     default: "text-5xl md:text-7xl",
     large: "text-6xl sm:text-7xl lg:text-8xl",
 };
@@ -55,7 +58,13 @@ const sizes = {
     >
         {title}
 
-        {accent && <span class:list={["block", colors.accent]}>{accent}</span>}
+        {
+            accent && (
+                <span class:list={[!accentInline && "block", colors.accent]}>
+                    {accent}
+                </span>
+            )
+        }
     </h2>
 
     {

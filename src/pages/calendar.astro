@@ -8,6 +8,7 @@ import CalendarModal from "../components/CalendarModal.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
 import PageHeading from "../components/ui/PageHeading.astro";
 import LineHeading from "../components/ui/LineHeading.astro";
+import Callout from "../components/ui/Callout.astro";
 
 const calendar = await getCollection("calendarItems");
 const entries = normalizeCalendar(calendar);
@@ -117,32 +118,20 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
             }
 
             <!-- Recurring Events CTA -->
-            <aside class="events-callout mt-20 px-6 py-10 text-center md:py-14">
-                <div class="text-arcade-blue text-3xl" aria-hidden="true">
-                    ✦ ϟ ✦
-                </div>
-
-                <p class="eyebrow text-arcade-blue mt-4">
-                    Get to Know the Club
-                </p>
-
-                <h2 class="display-heading mt-4 text-4xl md:text-5xl">
-                    More Than Just
-                    <span class="text-arcade-orange"> Pinball. </span>
-                </h2>
-
-                <p
-                    class="text-arcade-muted mx-auto mt-4 max-w-lg leading-relaxed"
-                >
-                    Want to learn more about our tournaments, leagues, and other
-                    recurring events? Discover what happens at the club.
-                </p>
-
-                <ArcadeButton href={eventsUrl} class="mt-7">
+            <Callout
+                eyebrow="Get to Know the Club"
+                title="More Than Just"
+                accent="Pinball."
+                accentInline
+                description="Want to learn more about our tournaments, leagues, and other recurring events? Discover what happens at the club."
+                variant="contained"
+                class="mt-20"
+            >
+                <ArcadeButton href={eventsUrl}>
                     Explore Recurring Events
                     <span aria-hidden="true">→</span>
                 </ArcadeButton>
-            </aside>
+            </Callout>
         </div>
     </section>
 
@@ -503,15 +492,5 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
     .empty-calendar {
         border: 2px dashed #555;
         background: #141414;
-    }
-
-    .events-callout {
-        border: 2px solid #2a9ddf;
-        background: radial-gradient(
-            ellipse at bottom,
-            rgb(42 157 223 / 10%),
-            #141414 75%
-        );
-        box-shadow: 6px 6px 0 #101010;
     }
 </style>
