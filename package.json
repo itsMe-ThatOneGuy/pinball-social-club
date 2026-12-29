@@ -9,15 +9,19 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.12",
     "@fontsource/barlow": "^6.0.0",
     "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/dseg7": "^4.5.4",
     "@lucide/astro": "^1.72.0",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^7.4.3",
     "decap-cms-app": "^3.16.0",
     "dompurify": "^3.4.17",
     "simple-icons-astro": "^16.1.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
     "prettier": "3.8.1",
