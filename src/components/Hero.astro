@@ -1,6 +1,8 @@
 ---
 import backgroundImg from "../images/backgroundTemp.jpg";
 import desktopBanner from "../assets/desktop-banner.png";
+import OutlineButton from "../components/ui/OutlineButton.astro";
+
 import { Image } from "astro:assets";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -60,26 +62,17 @@ const bannerOverlap = `${bannerRatio * 50}vw`;
             <div
                 class="hero-actions flex flex-wrap justify-center gap-3 sm:gap-5"
             >
-                <a
-                    href={`${baseUrl}/events`}
-                    class="border-arcade-orange bg-arcade-orange text-arcade-dark hover:bg-arcade-orange border-2 px-7 py-3 font-bold tracking-wider uppercase transition-all hover:-translate-y-1"
-                >
+                <OutlineButton href={`${baseUrl}/events`} variant="filled">
                     Events →
-                </a>
+                </OutlineButton>
 
-                <a
-                    href={`${baseUrl}/games`}
-                    class="border-arcade-blue text-arcade-cream hover:bg-arcade-blue hover:text-arcade-dark border-2 bg-transparent px-7 py-3 font-bold tracking-wider uppercase transition-all hover:-translate-y-1"
-                >
+                <OutlineButton href={`${baseUrl}/games`} variant="blue">
                     Games →
-                </a>
+                </OutlineButton>
 
-                <a
-                    href={`${baseUrl}/calendar`}
-                    class="border-arcade-cream text-arcade-cream hover:bg-arcade-cream hover:text-arcade-dark border-2 bg-transparent px-7 py-3 font-bold tracking-wider uppercase transition-all hover:-translate-y-1"
-                >
-                    Calendar →
-                </a>
+                <OutlineButton href={`${baseUrl}/calendar`} variant="cream">
+                    > Calendar →
+                </OutlineButton>
             </div>
         </div>
     </div>

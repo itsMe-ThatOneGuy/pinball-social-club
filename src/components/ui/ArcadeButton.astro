@@ -1,0 +1,120 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface SharedProps {
+    surface?: "dark" | "light";
+    size?: "default" | "compact";
+    class?: string;
+}
+
+type Props = SharedProps &
+    (
+        | (HTMLAttributes<"a"> & {
+              href: string;
+              external?: boolean;
+          })
+        | (HTMLAttributes<"button"> & {
+              href?: never;
+              external?: never;
+          })
+    );
+
+const props = Astro.props;
+
+const {
+    surface = "dark",
+    size = "default",
+    class: className,
+    external = false,
+    ...attrs
+} = props;
+
+const classes = [
+    "arcade-button",
+    surface === "light" && "surface-light",
+    size === "compact" && "size-compact",
+    className,
+];
+---
+
+{
+    attrs.href !== undefined ? (
+        <a
+            {...attrs}
+            class:list={classes}
+            target={external ? "_blank" : attrs.target}
+            rel={external ? "noopener noreferrer" : attrs.rel}
+        >
+            <slot />
+        </a>
+    ) : (
+        <button {...attrs} type={attrs.type ?? "button"} class:list={classes}>
+            <slot />
+        </button>
+    )
+}
+
+<style>
+    .arcade-button {
+        --button-shadow: var(--color-arcade-cream);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0.9rem 1.75rem;
+
+        background: var(--color-arcade-orange);
+        color: var(--color-arcade-black);
+        border: 2px solid var(--color-arcade-black);
+        box-shadow: 4px 4px 0 var(--button-shadow);
+
+        font-weight: 900;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        transition:
+            transform var(--transition-fast) ease,
+            box-shadow var(--transition-fast) ease;
+    }
+
+    .arcade-button.surface-light {
+        --button-shadow: var(--color-arcade-black);
+    }
+
+    .arcade-button.size-compact {
+        gap: 1rem;
+        padding: 0.9rem 1.5rem;
+    }
+
+    .arcade-button:not(:disabled):hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--button-shadow);
+    }
+
+    .arcade-button:not(:disabled):active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 var(--button-shadow);
+    }
+
+    .arcade-button:focus-visible {
+        outline: 3px solid var(--color-arcade-blue);
+        outline-offset: 6px;
+    }
+
+    .arcade-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .arcade-button {
+            transition: none;
+        }
+
+        .arcade-button:not(:disabled):hover,
+        .arcade-button:not(:disabled):active {
+            transform: none;
+        }
+    }
+</style>

@@ -1,4 +1,6 @@
 ---
+import ArcadeButton from "./ui/ArcadeButton.astro";
+
 const passes = [
     { price: 5, duration: "1/2 Hour Pass" },
     { price: 8, duration: "1 Hour Pass" },
@@ -73,14 +75,9 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
                 </div>
             </div>
 
-            <a
-                href={directions}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="arcade-button shrink-0"
-            >
+            <ArcadeButton href={directions} external class="shrink-0">
                 Get Directions ↗
-            </a>
+            </ArcadeButton>
         </div>
 
         <!-- About the Club -->
@@ -170,9 +167,13 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 
             <!-- Rental Inquiry -->
             <div class="flex justify-center">
-                <a href={partyContactUrl} class="arcade-button party-button">
+                <ArcadeButton
+                    href={partyContactUrl}
+                    surface="light"
+                    class="whitespace-nowrap"
+                >
                     Inquire Today ↗
-                </a>
+                </ArcadeButton>
             </div>
         </aside>
 
@@ -313,49 +314,13 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
             Club.
         </p>
 
-        <a
-            href={directions}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="arcade-button mt-8"
-        >
+        <ArcadeButton href={directions} external class="mt-8">
             Come Visit the Club ↗
-        </a>
+        </ArcadeButton>
     </section>
 </section>
 
 <style>
-    .arcade-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.9rem 1.75rem;
-        background: #f57c00;
-        color: #141414;
-        border: 2px solid #141414;
-        box-shadow: 4px 4px 0 #f0ede4;
-        font-weight: 900;
-        text-transform: uppercase;
-        transition:
-            transform 150ms ease,
-            box-shadow 150ms ease;
-    }
-
-    .arcade-button:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0 #f0ede4;
-    }
-
-    .arcade-button:active {
-        transform: translate(3px, 3px);
-        box-shadow: 1px 1px 0 #f0ede4;
-    }
-
-    .arcade-button:focus-visible {
-        outline: 3px solid #2a9ddf;
-        outline-offset: 6px;
-    }
-
     .photo-frame {
         padding: 8px;
         border: 2px solid #f57c00;
@@ -502,16 +467,10 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
         );
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .arcade-button {
-            transition: none;
-        }
-    }
-
     .party-rental {
         position: relative;
         border-block: 5px solid var(--color-arcade-orange);
-        box-shadow: 6px 6px 0 var(--shadow-arcade-lg);
+        box-shadow: var(--shadow-arcade-lg);
     }
 
     /* Ticket cutouts */
@@ -549,19 +508,6 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
         text-align: center;
         transform: rotate(-8deg);
         box-shadow: 3px 3px 0 rgb(20 20 20 / 25%);
-    }
-
-    .party-button {
-        white-space: nowrap;
-        box-shadow: 4px 4px 0 #141414;
-    }
-
-    .party-button:hover {
-        box-shadow: 6px 6px 0 #141414;
-    }
-
-    .party-button:active {
-        box-shadow: 1px 1px 0 #141414;
     }
 
     @media (min-width: 768px) {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EventCard from "../components/EventCard.astro";
+import ArcadeButton from "../components/ui/ArcadeButton.astro";
 
 import { getCollection, render } from "astro:content";
 
@@ -103,10 +104,13 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
                     </div>
                 </div>
 
-                <a href={calendarUrl} class="arcade-button shrink-0">
+                <ArcadeButton
+                    href={calendarUrl}
+                    class="shrink-0"
+                    surface="light"
+                >
                     View Calendar
-                    <span aria-hidden="true">→</span>
-                </a>
+                </ArcadeButton>
             </aside>
 
             <!-- Decorative Divider -->
@@ -165,10 +169,10 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
                 tournaments, league nights, and other events.
             </p>
 
-            <a href={calendarUrl} class="arcade-button mt-8">
+            <ArcadeButton href={calendarUrl} class="mt-8">
                 Explore the Calendar
                 <span aria-hidden="true">→</span>
-            </a>
+            </ArcadeButton>
         </section>
     </section>
 </BaseLayout>
@@ -206,40 +210,6 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
         box-shadow: 6px 6px 0 #101010;
     }
 
-    .arcade-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        padding: 0.9rem 1.5rem;
-        background: #f57c00;
-        color: #141414;
-        border: 2px solid #141414;
-        box-shadow: 4px 4px 0 #f0ede4;
-        font-weight: 900;
-        text-transform: uppercase;
-        transition:
-            transform 150ms ease,
-            box-shadow 150ms ease;
-    }
-
-    .calendar-callout .arcade-button {
-        box-shadow: 4px 4px 0 #141414;
-    }
-
-    .arcade-button:hover {
-        transform: translate(-2px, -2px);
-    }
-
-    .arcade-button:active {
-        transform: translate(3px, 3px);
-    }
-
-    .arcade-button:focus-visible {
-        outline: 3px solid #2a9ddf;
-        outline-offset: 6px;
-    }
-
     .event-divider {
         display: flex;
         align-items: center;
@@ -266,11 +236,5 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
             #141414;
 
         border-top: 2px solid #2a9ddf;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .arcade-button {
-            transition: none;
-        }
     }
 </style>

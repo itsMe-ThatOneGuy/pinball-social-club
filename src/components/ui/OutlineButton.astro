@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+    href: string;
+    variant?: "filled" | "blue" | "cream";
+}
+
+const { href, variant = "cream", class: className, ...attrs } = Astro.props;
+
+const variants = {
+    filled: `
+        border-arcade-orange
+        bg-arcade-orange
+        text-arcade-dark
+        hover:bg-arcade-orange
+    `,
+    blue: `
+        border-arcade-blue
+        text-arcade-cream
+        bg-transparent
+        hover:bg-arcade-blue
+        hover:text-arcade-dark
+    `,
+    cream: `
+        border-arcade-cream
+        text-arcade-cream
+        bg-transparent
+        hover:bg-arcade-cream
+        hover:text-arcade-dark
+    `,
+};
+---
+
+<a
+    {...attrs}
+    href={href}
+    class:list={[
+        "border-2 px-7 py-3",
+        "font-bold tracking-wider uppercase",
+        "transition-all hover:-translate-y-1",
+        "motion-reduce:transition-none",
+        "motion-reduce:hover:translate-y-0",
+        variants[variant],
+        className,
+    ]}
+>
+    <slot />
+</a>

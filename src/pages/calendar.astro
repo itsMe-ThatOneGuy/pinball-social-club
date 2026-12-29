@@ -1,10 +1,11 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { normalizeCalendar } from "../utils/normalizeCalendar";
 
+import BaseLayout from "../layouts/BaseLayout.astro";
 import CalendarCard from "../components/CalendarCard.astro";
 import CalendarModal from "../components/CalendarModal.astro";
+import ArcadeButton from "../components/ui/ArcadeButton.astro";
 
 const calendar = await getCollection("calendarItems");
 const entries = normalizeCalendar(calendar);
@@ -173,10 +174,10 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
                     recurring events? Discover what happens at the club.
                 </p>
 
-                <a href={eventsUrl} class="arcade-button mt-7">
+                <ArcadeButton href={eventsUrl} class="mt-7">
                     Explore Recurring Events
                     <span aria-hidden="true">→</span>
-                </a>
+                </ArcadeButton>
             </aside>
         </div>
     </section>
@@ -580,35 +581,5 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
             #141414 75%
         );
         box-shadow: 6px 6px 0 #101010;
-    }
-
-    .arcade-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        padding: 0.9rem 1.5rem;
-        background: #f57c00;
-        color: #141414;
-        border: 2px solid #141414;
-        box-shadow: 4px 4px 0 #f0ede4;
-        font-weight: 900;
-        text-transform: uppercase;
-        transition: transform 150ms ease;
-    }
-
-    .arcade-button:hover {
-        transform: translate(-2px, -2px);
-    }
-
-    .arcade-button:focus-visible {
-        outline: 3px solid #2a9ddf;
-        outline-offset: 6px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .arcade-button {
-            transition: none;
-        }
     }
 </style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GamesCard.astro";
+import ArcadeButton from "../components/ui/ArcadeButton.astro"
 
 interface Game {
     name: string;
@@ -383,13 +384,14 @@ const pricingUrl = `${baseUrl}/#pricing`;
                                     select another manufacturer.
                                 </p>
 
-                                <button
+                                <ArcadeButton
                                     id="reset-game-filters"
                                     type="button"
-                                    class="arcade-button mt-6"
+                                    class="mt-6"
+                                    size="compact"
                                 >
                                     Reset Filters
-                                </button>
+                                </ArcadeButton>
                             </div>
                         </>
                     )
@@ -450,13 +452,14 @@ const pricingUrl = `${baseUrl}/#pricing`;
                 machine, and play to your heart's content.
             </p>
 
-            <a
+            <ArcadeButton
                 href={pricingUrl}
-                class="arcade-button mt-8"
+                    class="mt-8"
+                    surface="light"
             >
                 View Pricing
                 <span aria-hidden="true">→</span>
-            </a>
+            </ArcadeButton>
         </section>
     </section>
 </BaseLayout>
@@ -823,42 +826,4 @@ const pricingUrl = `${baseUrl}/#pricing`;
         border-top: 5px solid #f57c00;
     }
 
-    .arcade-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        padding: 0.9rem 1.5rem;
-        background: #f57c00;
-        color: #141414;
-        border: 2px solid #141414;
-        box-shadow: 4px 4px 0 #f0ede4;
-        font-weight: 900;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: transform 150ms ease;
-    }
-
-    .freeplay-section .arcade-button {
-        box-shadow: 4px 4px 0 #141414;
-    }
-
-    .arcade-button:hover {
-        transform: translate(-2px, -2px);
-    }
-
-    .arcade-button:active {
-        transform: translate(2px, 2px);
-    }
-
-    .arcade-button:focus-visible {
-        outline: 3px solid #2a9ddf;
-        outline-offset: 5px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .arcade-button {
-            transition: none;
-        }
-    }
 </style>
