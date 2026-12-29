@@ -2,22 +2,24 @@
 import Social from "./Social.astro";
 ---
 
-<footer class="bg-[#1E1E1E] px-6 py-10 text-[#F0EDE4] md:px-10">
+<footer class="bg-arcade-dark text-arcade-cream px-6 py-10 md:px-10">
     <div
         class="mx-auto flex max-w-7xl flex-col items-center gap-8 md:flex-row md:justify-between"
     >
         <!-- Logo -->
         <a
             href={import.meta.env.BASE_URL}
-            class="font-[Bebas_Neue] text-5xl tracking-wider transition-colors hover:text-[#F57C00]"
+            class="hover:text-arcade-orange font-[Bebas_Neue] text-5xl tracking-wider transition-colors"
             aria-label="The Pinball Social Club home"
         >
-            PSC<span class="text-[#F57C00]">.</span>
+            PSC<span class="text-arcade-orange">.</span>
         </a>
 
         <!-- Business Information -->
         <div class="flex flex-col items-center gap-3 text-center">
-            <p class="font-[Bebas_Neue] text-xl tracking-wider text-[#F57C00]">
+            <p
+                class="text-arcade-orange font-[Bebas_Neue] text-xl tracking-wider"
+            >
                 Find Us
             </p>
 
@@ -35,7 +37,9 @@ import Social from "./Social.astro";
 
         <!-- Social Links -->
         <div class="flex flex-col items-center gap-3">
-            <p class="font-[Bebas_Neue] text-xl tracking-wider text-[#F57C00]">
+            <p
+                class="text-arcade-orange font-[Bebas_Neue] text-xl tracking-wider"
+            >
                 Follow Along
             </p>
 
@@ -48,9 +52,9 @@ import Social from "./Social.astro";
 
     <!-- Bottom Bar -->
     <div
-        class="mx-auto mt-8 max-w-7xl border-t border-[#F0EDE4]/20 pt-5 text-center"
+        class="border-arcade-cream/20 mx-auto mt-8 max-w-7xl border-t pt-5 text-center"
     >
-        <p class="text-xs tracking-wide text-[#F0EDE4]/60">
+        <p class="text-arcade-cream/60 text-xs tracking-wide">
             © {new Date().getFullYear()} The Pinball Social Club
         </p>
     </div>

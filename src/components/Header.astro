@@ -6,19 +6,19 @@ import Social from "./Social.astro";
 <header id="site-header" class="fixed inset-x-0 top-0 z-50">
     <div
         id="header-bar"
-        class="border-b border-[#F57C00]/50 bg-[#1E1E1E]/90 backdrop-blur-sm"
+        class="border-arcade-orange/50 bg-arcade-dark/90 border-b backdrop-blur-sm"
     >
         <!-- Desktop header -->
         <div
             id="desktop-header"
-            class="hidden h-22 w-full items-center px-[4vw] md:flex"
+            class="hidden h-(--header-height) w-full items-center px-[4vw] md:flex"
         >
             <a
                 href={`${import.meta.env.BASE_URL}`}
-                class="font-[Bebas_Neue] text-5xl tracking-wider text-[#F0EDE4] transition-colors hover:text-[#F57C00]"
+                class="text-arcade-cream hover:text-arcade-orange font-[Bebas_Neue] text-5xl tracking-wider transition-colors"
                 aria-label="Pinball Social Club home"
             >
-                PSC<span class="text-[#F57C00]">.</span>
+                PSC<span class="text-arcade-orange">.</span>
             </a>
 
             <div class="ml-auto">
@@ -26,25 +26,28 @@ import Social from "./Social.astro";
             </div>
 
             <Social
-                wrapperClass="ml-8 flex items-center gap-4 border-l border-[#F0EDE4]/20 pl-8"
+                wrapperClass="ml-8 flex items-center gap-4 border-l border-arcade-cream/20 pl-8"
                 iconClass="h-5 w-5"
             />
         </div>
 
         <!-- Mobile header -->
-        <div id="mobile-header" class="flex h-18 items-center px-6 md:hidden">
+        <div
+            id="mobile-header"
+            class="flex h-(--header-height) items-center px-6 md:hidden"
+        >
             <a
                 href={`${import.meta.env.BASE_URL}`}
-                class="font-[Bebas_Neue] text-4xl tracking-wider text-[#F0EDE4] transition-colors hover:text-[#F57C00]"
+                class="text-arcade-cream hover:text-arcade-orange font-[Bebas_Neue] text-4xl tracking-wider transition-colors"
                 aria-label="Pinball Social Club home"
             >
-                PSC<span class="text-[#F57C00]">.</span>
+                PSC<span class="text-arcade-orange">.</span>
             </a>
 
             <button
                 id="mobile-nav-button"
                 type="button"
-                class="ml-auto border-2 border-[#F57C00] px-4 py-2 font-bold tracking-widest text-[#F0EDE4] transition-colors hover:bg-[#F57C00] hover:text-[#1E1E1E]"
+                class="border-arcade-orange text-arcade-cream hover:bg-arcade-orange hover:text-arcade-dark ml-auto border-2 px-4 py-2 font-bold tracking-widest transition-colors"
                 aria-expanded="false"
                 aria-controls="mobile-nav"
                 aria-label="Open navigation menu"
@@ -58,7 +61,7 @@ import Social from "./Social.astro";
     <!-- Mobile navigation -->
     <div
         id="mobile-nav"
-        class="fixed inset-x-0 top-18 bottom-0 hidden overflow-y-auto overscroll-contain bg-[#1E1E1E] data-[visible=true]:block md:hidden"
+        class="bg-arcade-dark fixed inset-x-0 top-(--header-height) bottom-0 hidden overflow-y-auto overscroll-contain data-[visible=true]:block md:hidden"
         data-visible="false"
     >
         <div
@@ -69,14 +72,14 @@ import Social from "./Social.astro";
                 linkClass="text-4xl"
             />
 
-            <div class="h-px w-24 bg-[#F57C00]"></div>
+            <div class="bg-arcade-orange h-px w-24"></div>
 
             <Social
                 wrapperClass="flex items-center gap-8"
                 iconClass="h-7 w-7"
             />
 
-            <p class="text-sm font-bold tracking-[0.3em] text-[#F57C00]">
+            <p class="text-arcade-orange text-sm font-bold tracking-[0.3em]">
                 PLAY • COMPETE • CONNECT
             </p>
         </div>

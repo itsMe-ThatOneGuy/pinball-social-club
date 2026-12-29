@@ -33,7 +33,7 @@ const directions =
 const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 ---
 
-<section class="about-page bg-arcade-dark text-arcade-cream overflow-hidden">
+<section class="texture-dark text-arcade-cream overflow-hidden">
     <!-- Introduction -->
     <section class="mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36">
         <!-- Location -->
@@ -128,7 +128,7 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 
         <!-- Party Rentals -->
         <aside
-            class="party-rental text-arcade-black mt-16 grid items-center gap-6 p-6 md:mt-20 md:grid-cols-[auto_1fr_auto] md:gap-8 md:p-8"
+            class="party-rental texture-paper text-arcade-black mt-16 grid items-center gap-6 p-6 md:mt-20 md:grid-cols-[auto_1fr_auto] md:gap-8 md:p-8"
             aria-labelledby="party-rental-title"
         >
             <!-- Decorative Party Ticket -->
@@ -136,7 +136,7 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
                 class="party-decoration flex flex-col items-center justify-center gap-3"
                 aria-hidden="true"
             >
-                <span class="text-2xl text-[#155a80]">✦</span>
+                <span class="text-arcade-ink-blue text-2xl">✦</span>
 
                 <div class="party-ticket">
                     <span class="display-heading text-2xl leading-none">
@@ -145,19 +145,19 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
                     </span>
                 </div>
 
-                <span class="text-2xl text-[#155a80]">ϟ</span>
+                <span class="text-arcade-ink-blue text-2xl">ϟ</span>
             </div>
 
             <!-- Rental Information -->
             <div class="text-center md:text-left">
-                <p class="eyebrow text-[#155a80]">Party Rentals</p>
+                <p class="eyebrow text-arcade-ink-blue">Party Rentals</p>
 
                 <h2
                     id="party-rental-title"
                     class="display-heading mt-3 text-4xl leading-[0.95] sm:text-5xl"
                 >
                     Let the Good Times
-                    <span class="block text-[#ad4b00]">Roll.</span>
+                    <span class="text-arcade-ink-orange block">Roll.</span>
                 </h2>
 
                 <p class="mt-4 max-w-lg text-base leading-relaxed md:text-lg">
@@ -213,18 +213,25 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
     </div>
 
     <!-- Pricing -->
-    <section id="pricing" class="pricing-section text-arcade-black relative">
+    <section
+        id="pricing"
+        class="pricing-section texture-paper text-arcade-black relative"
+    >
         <div
             class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
         >
             <div>
-                <p class="eyebrow text-[#155a80]">Choose your play time / 02</p>
+                <p class="eyebrow text-arcade-ink-blue">
+                    Choose your play time / 02
+                </p>
 
                 <h2
                     class="display-heading mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
                 >
                     No Coins.
-                    <span class="block text-[#ad4b00]"> Just Play. </span>
+                    <span class="text-arcade-ink-orange block">
+                        Just Play.
+                    </span>
                 </h2>
 
                 <p class="mt-6 max-w-md text-lg leading-relaxed md:text-xl">
@@ -318,28 +325,6 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 </section>
 
 <style>
-    .about-page {
-        background-image: repeating-linear-gradient(
-            117deg,
-            transparent 0 5px,
-            rgb(255 255 255 / 1%) 5px 6px
-        );
-    }
-
-    .display-heading {
-        font-family: "Barlow Condensed", Impact, sans-serif;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.015em;
-    }
-
-    .eyebrow {
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-    }
-
     .arcade-button {
         display: inline-flex;
         align-items: center;
@@ -428,13 +413,8 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
     }
 
     .pricing-section {
-        background-color: #eae2ce;
-        background-image: radial-gradient(
-            rgb(20 20 20 / 7%) 1px,
-            transparent 1px
-        );
         background-size: 5px 5px;
-        border-block: 6px solid #f57c00;
+        border-block: 6px solid var(--color-arcade-orange);
     }
 
     .pricing-stamp {
@@ -530,14 +510,8 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 
     .party-rental {
         position: relative;
-        background-color: #eae2ce;
-        background-image: radial-gradient(
-            rgb(20 20 20 / 7%) 1px,
-            transparent 1px
-        );
-        background-size: 5px 5px;
-        border-block: 5px solid #f57c00;
-        box-shadow: 6px 6px 0 #141414;
+        border-block: 5px solid var(--color-arcade-orange);
+        box-shadow: 6px 6px 0 var(--shadow-arcade-lg);
     }
 
     /* Ticket cutouts */

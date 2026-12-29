@@ -38,15 +38,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                         href={link.link}
                         aria-current={isActive ? "page" : undefined}
                         class:list={[
-                            "group relative inline-block py-2 font-bold tracking-wider text-[#F0EDE4] uppercase transition-colors duration-200 hover:text-[#F57C00]",
-                            isActive && "text-[#F57C00]",
+                            "group text-arcade-cream hover:text-arcade-orange relative inline-block py-2 font-bold tracking-wider uppercase transition-colors duration-200",
+                            isActive && "text-arcade-orange",
                         ]}
                     >
                         {link.name}
 
                         <span
                             class:list={[
-                                "absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#F57C00] transition-transform duration-200 group-hover:scale-x-100",
+                                "bg-arcade-orange absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100",
                                 isActive && "scale-x-100",
                             ]}
                         />
