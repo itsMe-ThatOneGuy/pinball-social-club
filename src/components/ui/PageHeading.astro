@@ -1,0 +1,115 @@
+---
+interface Props {
+    eyebrow: string;
+    title: string;
+    accent?: string;
+    subtitle?: string;
+    description?: string;
+    decoration?: "star" | "pinball" | "none";
+    class?: string;
+}
+
+const {
+    eyebrow,
+    title,
+    accent,
+    subtitle,
+    description,
+    decoration = "star",
+    class: className,
+} = Astro.props;
+---
+
+<header class:list={["relative mb-12 md:mb-16", className]}>
+    {
+        decoration === "star" && (
+            <span class="header-decoration decoration-star" aria-hidden="true">
+                ✦
+            </span>
+        )
+    }
+
+    {
+        decoration === "pinball" && (
+            <svg
+                class="header-decoration decoration-pinball"
+                viewBox="0 0 240 240"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                aria-hidden="true"
+            >
+                <circle cx="130" cy="110" r="95" />
+                <circle cx="130" cy="110" r="75" />
+                <circle cx="130" cy="110" r="50" />
+
+                <path d="M30 30L220 220M220 30L30 220" />
+
+                <path
+                    d="M45 125L110 165M215 125L150 165"
+                    stroke-width="23"
+                    stroke-linecap="round"
+                />
+
+                <circle cx="130" cy="75" r="18" fill="currentColor" />
+            </svg>
+        )
+    }
+
+    <div class="relative z-10">
+        <p class="eyebrow text-arcade-blue">
+            {eyebrow}
+        </p>
+
+        <h1
+            class="display-heading mt-5 text-6xl leading-[0.9] sm:text-8xl lg:text-9xl"
+        >
+            {title}
+
+            {accent && <span class="text-arcade-orange block">{accent}</span>}
+        </h1>
+
+        <div class="bg-arcade-blue my-8 h-1 w-24" aria-hidden="true"></div>
+
+        {
+            subtitle && (
+                <h2 class="display-heading text-3xl md:text-4xl">{subtitle}</h2>
+            )
+        }
+
+        {
+            description && (
+                <p
+                    class:list={[
+                        "text-arcade-muted max-w-2xl text-lg leading-relaxed md:text-xl",
+                        subtitle && "mt-4",
+                    ]}
+                >
+                    {description}
+                </p>
+            )
+        }
+    </div>
+</header>
+
+<style>
+    .header-decoration {
+        position: absolute;
+        top: -2rem;
+        color: var(--color-arcade-blue);
+        opacity: 0.12;
+        pointer-events: none;
+    }
+
+    .decoration-star {
+        right: 0;
+        font-size: clamp(10rem, 30vw, 24rem);
+        line-height: 1;
+        user-select: none;
+    }
+
+    .decoration-pinball {
+        right: -2rem;
+        width: clamp(12rem, 40vw, 30rem);
+    }
+</style>

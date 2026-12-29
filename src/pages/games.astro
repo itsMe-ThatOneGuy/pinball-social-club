@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GamesCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro"
+import PageHeading from "../components/ui/PageHeading.astro";
 
 interface Game {
     name: string;
@@ -61,69 +62,17 @@ const pricingUrl = `${baseUrl}/#pricing`;
 ---
 
 <BaseLayout title="Game Lineup">
-    <section class="games-page overflow-hidden bg-arcade-dark text-arcade-cream">
+    <section class="games-page texture-dark overflow-hidden text-arcade-cream">
         <div class="mx-auto max-w-6xl px-6 pb-20 pt-30 md:px-12 md:pt-36">
 
             <!-- Page Introduction -->
-            <header class="relative mb-12 md:mb-16">
-
-                <!-- Decorative Pinball Artwork -->
-                <svg
-                    class="header-decoration"
-                    viewBox="0 0 240 240"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="4"
-                    aria-hidden="true"
-                >
-                    <circle cx="130" cy="110" r="95" />
-                    <circle cx="130" cy="110" r="75" />
-                    <circle cx="130" cy="110" r="50" />
-
-                    <path
-                        d="M30 30L220 220M220 30L30 220"
-                    />
-
-                    <path
-                        d="M45 125L110 165M215 125L150 165"
-                        stroke-width="23"
-                        stroke-linecap="round"
-                    />
-
-                    <circle
-                        cx="130"
-                        cy="75"
-                        r="18"
-                        fill="currentColor"
-                    />
-                </svg>
-
-                <div class="relative z-10">
-                    <p class="eyebrow text-arcade-blue">
-                        Find Your Next High Score
-                    </p>
-
-                    <h1 class="display-heading mt-5 text-6xl leading-[0.9] sm:text-8xl lg:text-9xl">
-                        The Game
-                        <span class="block text-arcade-orange">
-                            Lineup.
-                        </span>
-                    </h1>
-
-                    <div
-                        class="my-8 h-1 w-24 bg-arcade-blue"
-                        aria-hidden="true"
-                    ></div>
-
-                    <p class="max-w-2xl text-lg leading-relaxed text-arcade-muted md:text-xl">
-                        From timeless classics to modern
-                        favorites, there's always another
-                        high score waiting to be beaten.
-                        Explore our current collection of
-                        pinball machines.
-                    </p>
-                </div>
-            </header>
+            <PageHeading
+                eyebrow="Find Your Next High Score"
+                title="The Game"
+                accent="Lineup."
+                description="From timeless classics to modern favorites, there's always another high score waiting to be beaten. Explore our current collection of pinball machines."
+                decoration="pinball"
+            />
 
             <!-- Scoreboard -->
             {
@@ -427,9 +376,9 @@ const pricingUrl = `${baseUrl}/#pricing`;
         </div>
 
         <!-- Freeplay CTA -->
-        <section class="freeplay-section px-6 pb-28 pt-16 text-center md:pt-24">
+        <section class="freeplay-section texture-paper text-arcade-black px-6 pb-28 pt-16 text-center md:pt-24">
             <div
-                class="text-4xl text-arcade-ink-bluey"
+                class="text-4xl text-arcade-ink-blue"
                 aria-hidden="true"
             >
                 ✦ ϟ ✦
@@ -690,27 +639,10 @@ const pricingUrl = `${baseUrl}/#pricing`;
     initGameDirectory();
 </script>
 <style>
-    .games-page {
-        background-image: repeating-linear-gradient(
-            117deg,
-            transparent 0 5px,
-            rgb(255 255 255 / 1%) 5px 6px
-        );
-    }
-
     .games-page [hidden] {
         display: none !important;
     }
 
-    .header-decoration {
-        position: absolute;
-        top: -2rem;
-        right: -2rem;
-        width: clamp(12rem, 40vw, 30rem);
-        color: #2a9ddf;
-        opacity: 0.12;
-        pointer-events: none;
-    }
 
     /* Scoreboard */
 
@@ -816,13 +748,6 @@ const pricingUrl = `${baseUrl}/#pricing`;
     /* Closing Section */
 
     .freeplay-section {
-        background-color: #eae2ce;
-        background-image: radial-gradient(
-            rgb(20 20 20 / 7%) 1px,
-            transparent 1px
-        );
-        background-size: 5px 5px;
-        color: #141414;
         border-top: 5px solid #f57c00;
     }
 

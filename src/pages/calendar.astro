@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CalendarCard from "../components/CalendarCard.astro";
 import CalendarModal from "../components/CalendarModal.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
+import PageHeading from "../components/ui/PageHeading.astro";
 
 const calendar = await getCollection("calendarItems");
 const entries = normalizeCalendar(calendar);
@@ -46,41 +47,19 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
 ---
 
 <BaseLayout title="Calendar">
-    <section class="calendar-page bg-arcade-dark text-arcade-cream">
+    <section class="texture-dark text-arcade-cream">
         <div
             id="calendar-content"
             class="mx-auto max-w-7xl px-6 pt-30 pb-20 md:px-12 md:pt-36"
         >
             <!-- Page Introduction -->
-            <header class="relative mb-12 overflow-hidden">
-                <span class="header-decoration" aria-hidden="true"> ✦ </span>
-
-                <div class="relative z-10">
-                    <p class="eyebrow text-arcade-blue">Mark Your Calendar</p>
-
-                    <h1
-                        class="display-heading mt-5 text-6xl leading-[0.9] sm:text-8xl lg:text-9xl"
-                    >
-                        Let's
-                        <span class="text-arcade-orange block"> Play. </span>
-                    </h1>
-
-                    <div class="bg-arcade-blue my-8 h-1 w-24"></div>
-
-                    <h2 class="display-heading text-3xl md:text-4xl">
-                        Upcoming Events
-                    </h2>
-
-                    <p
-                        class="text-arcade-muted mt-4 max-w-2xl text-lg leading-relaxed md:text-xl"
-                    >
-                        Find upcoming tournaments, league nights, and special
-                        events at the Pinball Social Club. Pick an event and get
-                        ready to play.
-                    </p>
-                </div>
-            </header>
-
+            <PageHeading
+                eyebrow="Mark Your Calendar"
+                title="Let's"
+                accent="Play."
+                subtitle="Upcoming Events"
+                description="Find upcoming tournaments, league nights, and special events at the Pinball Social Club. Pick an event and get ready to play."
+            />
             <!-- Calendar Information Bar -->
             <div
                 class="calendar-toolbar flex flex-wrap items-center justify-between gap-4 py-5"
@@ -532,26 +511,6 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
     initCalendar();
 </script>
 <style>
-    .calendar-page {
-        background-image: repeating-linear-gradient(
-            117deg,
-            transparent 0 5px,
-            rgb(255 255 255 / 1%) 5px 6px
-        );
-    }
-
-    .header-decoration {
-        position: absolute;
-        top: -2rem;
-        right: 0;
-        font-size: clamp(10rem, 30vw, 24rem);
-        line-height: 1;
-        color: #2a9ddf;
-        opacity: 0.12;
-        pointer-events: none;
-        user-select: none;
-    }
-
     .calendar-toolbar {
         border-block: 2px solid #2a9ddf;
     }

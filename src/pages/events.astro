@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EventCard from "../components/EventCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
+import PageHeading from "../components/ui/PageHeading.astro";
 
 import { getCollection, render } from "astro:content";
 
@@ -26,48 +27,20 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
 ---
 
 <BaseLayout title="Recurring Events">
-    <section
-        class="events-page bg-arcade-dark text-arcade-cream overflow-hidden"
-    >
+    <section class="texture-dark text-arcade-cream overflow-hidden">
         <div class="mx-auto max-w-6xl px-6 pt-30 pb-20 md:px-12 md:pt-36">
             <!-- Page Introduction -->
-            <header class="relative mb-12 md:mb-16">
-                <div class="header-decoration" aria-hidden="true">✦</div>
-
-                <div class="relative z-10">
-                    <p class="eyebrow text-arcade-blue">
-                        More Than Just Pinball
-                    </p>
-
-                    <h1
-                        class="display-heading mt-5 text-6xl leading-[0.9] sm:text-8xl lg:text-9xl"
-                    >
-                        Good Games.
-                        <span class="text-arcade-orange block">
-                            Great Company.
-                        </span>
-                    </h1>
-
-                    <div class="bg-arcade-blue my-8 h-1 w-24"></div>
-
-                    <h2 class="display-heading text-3xl md:text-4xl">
-                        Recurring Events
-                    </h2>
-
-                    <p
-                        class="text-arcade-muted mt-4 max-w-2xl text-lg leading-relaxed md:text-xl"
-                    >
-                        From friendly competition to chasing the high score,
-                        there's always something happening at the Pinball Social
-                        Club. Discover the events that bring our pinball
-                        community together.
-                    </p>
-                </div>
-            </header>
+            <PageHeading
+                eyebrow="More Than Just Pinball"
+                title="Good Games."
+                accent="Great Company."
+                subtitle="Recurring Events"
+                description="From friendly competition to chasing the high score, there's always something happening at the Pinball Social Club. Discover the events that bring our pinball community together."
+            />
 
             <!-- Upcoming Events Callout -->
             <aside
-                class="calendar-callout mb-16 flex flex-col items-start justify-between gap-6 p-6 md:flex-row md:items-center md:p-8"
+                class="calendar-callout texture-paper text-arcade-black mb-16 flex flex-col items-start justify-between gap-6 p-6 md:flex-row md:items-center md:p-8"
             >
                 <div class="flex items-start gap-5">
                     <div class="hidden shrink-0 sm:block">
@@ -178,34 +151,7 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
 </BaseLayout>
 
 <style>
-    .events-page {
-        background-image: repeating-linear-gradient(
-            117deg,
-            transparent 0 5px,
-            rgb(255 255 255 / 1%) 5px 6px
-        );
-    }
-
-    .header-decoration {
-        position: absolute;
-        top: -2rem;
-        right: 0;
-        font-size: clamp(10rem, 30vw, 24rem);
-        line-height: 1;
-        color: #2a9ddf;
-        opacity: 0.12;
-        pointer-events: none;
-        user-select: none;
-    }
-
     .calendar-callout {
-        background-color: #eae2ce;
-        background-image: radial-gradient(
-            rgb(20 20 20 / 7%) 1px,
-            transparent 1px
-        );
-        background-size: 5px 5px;
-        color: #141414;
         border-left: 6px solid #f57c00;
         box-shadow: 6px 6px 0 #101010;
     }
