@@ -1,22 +1,132 @@
 @import "tailwindcss";
 
-@theme {
+/* ========================================
+   THEME / DESIGN TOKENS
+   ======================================== */
+
+@theme static {
+    /* Dark surfaces */
     --color-arcade-black: #141414;
     --color-arcade-dark: #1e1e1e;
     --color-arcade-surface: #252525;
+    --color-arcade-border: #555555;
+
+    /* Brand colors */
     --color-arcade-orange: #f57c00;
     --color-arcade-blue: #2a9ddf;
+
+    /* Light surfaces and text */
     --color-arcade-cream: #f0ede4;
     --color-arcade-paper: #eae2ce;
     --color-arcade-muted: #d8d5cc;
 
-    --font-display: "Barlow Condensed", sans-serif;
+    /* Accents for light backgrounds */
+    --color-arcade-ink-orange: #ad4b00;
+    --color-arcade-ink-blue: #155a80;
+
+    /* Typography */
+    --font-display: "Barlow Condensed", Impact, sans-serif;
+    --font-brand: "Bebas Neue", sans-serif;
     --font-body: "Barlow", sans-serif;
     --font-scoreboard: "DSEG7 Classic", monospace;
+
+    /* Shadows */
+    --shadow-arcade: 4px 4px 0 var(--color-arcade-black);
+    --shadow-arcade-lg: 6px 6px 0 var(--color-arcade-black);
+    --shadow-arcade-cream: 4px 4px 0 var(--color-arcade-cream);
+    --shadow-arcade-blue: 8px 8px 0 var(--color-arcade-blue);
 }
 
-body {
-    background: var(--color-arcade-dark);
-    color: var(--color-arcade-cream);
-    font-family: var(--font-body);
+/* ========================================
+   LAYOUT TOKENS
+   ======================================== */
+
+:root {
+    /* Header */
+    --header-height: 4.5rem;
+
+    /* Animation */
+    --transition-fast: 150ms;
+    --transition-normal: 250ms;
+
+    /* Page spacing */
+    --page-gutter: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --header-height: 5.5rem;
+        --page-gutter: 3rem;
+    }
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+@layer base {
+    body {
+        background-color: var(--color-arcade-dark);
+        color: var(--color-arcade-cream);
+        font-family: var(--font-body);
+    }
+
+    html {
+        scroll-padding-top: calc(var(--header-height) + 1rem);
+    }
+
+    ::selection {
+        background-color: var(--color-arcade-orange);
+        color: var(--color-arcade-black);
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-arcade-blue);
+        outline-offset: 4px;
+    }
+}
+
+/* ========================================
+   SHARED COMPONENT STYLES
+   ======================================== */
+
+@layer components {
+    .display-heading {
+        font-family: var(--font-display);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+    }
+
+    .eyebrow {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+    }
+}
+
+/* ========================================
+   CUSTOM UTILITIES
+   ======================================== */
+
+@utility texture-dark {
+    background-color: var(--color-arcade-dark);
+    background-image: repeating-linear-gradient(117deg,
+            transparent 0 5px,
+            rgb(255 255 255 / 1%) 5px 6px);
+}
+
+@utility texture-paper {
+    background-color: var(--color-arcade-paper);
+    background-image: radial-gradient(rgb(20 20 20 / 7%) 1px,
+            transparent 1px);
+    background-size: 5px 5px;
+}
+
+@utility accent-line {
+    height: 3px;
+    background: linear-gradient(to right,
+            var(--color-arcade-orange) 70%,
+            var(--color-arcade-blue) 70%);
 }
