@@ -1,0 +1,20 @@
+---
+interface Props {
+    title: string;
+    class?: string;
+}
+
+const { title, class: className } = Astro.props;
+---
+
+<header class:list={["mb-8 flex items-center gap-4", className]}>
+    <h2 class="display-heading text-3xl md:text-5xl">
+        {title}
+    </h2>
+
+    <div class="accent-line flex-1" aria-hidden="true"></div>
+
+    <span class="text-arcade-blue shrink-0 text-2xl" aria-hidden="true">
+        ✦
+    </span>
+</header>

@@ -1,6 +1,7 @@
 ---
 import ArcadeButton from "./ui/ArcadeButton.astro";
 import SectionDivider from "./ui/SectionDivider.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
 
 const passes = [
     { price: 5, duration: "1/2 Hour Pass" },
@@ -83,26 +84,14 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 
         <!-- About the Club -->
         <div class="grid items-center gap-12 md:grid-cols-2">
-            <div>
-                <p class="eyebrow text-arcade-blue">Welcome to the club / 01</p>
-
-                <h2
-                    class="display-heading mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
-                >
-                    Good Times.
-                    <span class="text-arcade-orange block"> Great Games. </span>
-                </h2>
-
-                <div class="bg-arcade-blue my-8 h-1 w-24"></div>
-
-                <p
-                    class="text-arcade-muted max-w-xl text-lg leading-relaxed md:text-xl"
-                >
-                    Your one-stop location for freeplay pinball fun! Whether you
-                    want to prove your skills or just hang out, there's pinball
-                    here for everyone.
-                </p>
-            </div>
+            <SectionHeading
+                eyebrow="Welcome to the club / 01"
+                title="Good Times."
+                accent="Great Games."
+                description="Your one-stop location for freeplay pinball fun! Whether you want to prove your skills or just hang out, there's pinball here for everyone."
+                size="large"
+                divider
+            />
 
             <!-- Venue Photo -->
             <div class="photo-frame relative mx-auto w-full max-w-lg">
@@ -219,23 +208,14 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
             class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
         >
             <div>
-                <p class="eyebrow text-arcade-ink-blue">
-                    Choose your play time / 02
-                </p>
-
-                <h2
-                    class="display-heading mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
-                >
-                    No Coins.
-                    <span class="text-arcade-ink-orange block">
-                        Just Play.
-                    </span>
-                </h2>
-
-                <p class="mt-6 max-w-md text-lg leading-relaxed md:text-xl">
-                    No coins necessary, all machines are on Freeplay! You just
-                    pay for the amount of time you want to play!
-                </p>
+                <SectionHeading
+                    eyebrow="Choose your play time / 02"
+                    title="No Coins."
+                    accent="Just Play."
+                    description="No coins necessary, all machines are on Freeplay! You just pay for the amount of time you want to play!"
+                    surface="light"
+                    size="large"
+                />
 
                 <div class="pricing-stamp mt-8 inline-block">
                     ✦ Freeplay Pricing ✦
@@ -270,9 +250,11 @@ const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
 
     <!-- Hours -->
     <section class="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
-        <p class="eyebrow text-arcade-blue">Power on / 03</p>
-
-        <h2 class="display-heading mt-4 text-5xl md:text-7xl">When to Play</h2>
+        <SectionHeading
+            eyebrow="Power on / 03"
+            title="When to Play"
+            align="center"
+        />
 
         <div class="scoreboard mt-10">
             <div class="scoreboard-label">

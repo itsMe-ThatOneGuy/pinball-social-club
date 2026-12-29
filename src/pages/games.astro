@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GamesCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro"
 import PageHeading from "../components/ui/PageHeading.astro";
+import LineHeading from "../components/ui/LineHeading.astro";
 
 interface Game {
     name: string;
@@ -116,23 +117,7 @@ const pricingUrl = `${baseUrl}/#pricing`;
 
             <!-- Game Directory -->
             <section id="game-directory">
-                <header class="mb-8 flex items-center gap-4">
-                    <h2 class="display-heading text-4xl md:text-5xl">
-                        Current Lineup
-                    </h2>
-
-                    <div
-                            class="accent-line flex-1"
-                        aria-hidden="true"
-                    ></div>
-
-                    <span
-                        class="text-2xl text-arcade-blue"
-                        aria-hidden="true"
-                    >
-                        ✦
-                    </span>
-                </header>
+                <LineHeading title="Current Lineup" />
 
                 {
                     fetchError ? (

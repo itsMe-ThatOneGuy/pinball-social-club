@@ -1,0 +1,88 @@
+---
+interface Props {
+    eyebrow?: string;
+    title: string;
+    accent?: string;
+    description?: string;
+    surface?: "dark" | "light";
+    align?: "left" | "center";
+    size?: "default" | "large";
+    divider?: boolean;
+    class?: string;
+}
+
+const {
+    eyebrow,
+    title,
+    accent,
+    description,
+    surface = "dark",
+    align = "left",
+    size = "default",
+    divider = false,
+    class: className,
+} = Astro.props;
+
+const isLight = surface === "light";
+const isCentered = align === "center";
+
+const colors = {
+    eyebrow: isLight ? "text-arcade-ink-blue" : "text-arcade-blue",
+
+    title: isLight ? "text-arcade-black" : "text-arcade-cream",
+
+    accent: isLight ? "text-arcade-ink-orange" : "text-arcade-orange",
+
+    description: isLight ? "text-arcade-black" : "text-arcade-muted",
+};
+
+const sizes = {
+    default: "text-5xl md:text-7xl",
+    large: "text-6xl sm:text-7xl lg:text-8xl",
+};
+---
+
+<header class:list={[isCentered ? "text-center" : "text-left", className]}>
+    {eyebrow && <p class:list={["eyebrow", colors.eyebrow]}>{eyebrow}</p>}
+
+    <h2
+        class:list={[
+            "display-heading leading-[0.9]",
+            sizes[size],
+            colors.title,
+            eyebrow && "mt-5",
+        ]}
+    >
+        {title}
+
+        {accent && <span class:list={["block", colors.accent]}>{accent}</span>}
+    </h2>
+
+    {
+        divider && (
+            <div
+                class:list={[
+                    "my-8 h-1 w-24",
+                    isLight ? "bg-arcade-ink-blue" : "bg-arcade-blue",
+                    isCentered && "mx-auto",
+                ]}
+                aria-hidden="true"
+            />
+        )
+    }
+
+    {
+        description && (
+            <p
+                class:list={[
+                    "max-w-xl text-lg leading-relaxed md:text-xl",
+                    colors.description,
+                    !divider && "mt-6",
+                    isCentered && "mx-auto",
+                ]}
+            >
+                {description}
+            </p>
+        )
+    }
+</header>
