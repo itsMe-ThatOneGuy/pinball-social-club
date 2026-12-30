@@ -1,0 +1,41 @@
+---
+import Location from "./Location.astro";
+import ClubIntroduction from "./ClubIntroduction.astro";
+import PartyRental from "./PartyRental.astro";
+import ClubFeatures from "./ClubFeatures.astro";
+import Pricing from "./Pricing.astro";
+import Hours from "./Hours.astro";
+
+import SectionDivider from "../ui/SectionDivider.astro";
+import Callout from "../ui/Callout.astro";
+import ArcadeButton from "../ui/ArcadeButton.astro";
+
+const directions =
+    "https://www.google.com/maps/search/?api=1&query=406+Miller+Rd+Willard+MO+65781";
+---
+
+<div class="texture-dark text-arcade-cream overflow-hidden">
+    <section class="mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36">
+        <Location />
+        <ClubIntroduction />
+        <PartyRental />
+        <ClubFeatures />
+    </section>
+
+    <SectionDivider class="px-6 pb-8" />
+
+    <Pricing />
+
+    <Hours />
+
+    <Callout
+        title="Ready to"
+        accent="Play?"
+        accentInline
+        description="Grab a pass, pick a machine, and come experience the Pinball Social Club."
+    >
+        <ArcadeButton href={directions} external>
+            Come Visit the Club ↗
+        </ArcadeButton>
+    </Callout>
+</div>

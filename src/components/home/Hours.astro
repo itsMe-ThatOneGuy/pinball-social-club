@@ -1,0 +1,84 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const days = ["Tuesday", "Thursday", "Friday"];
+const hours = "3–9 PM";
+---
+
+<section class="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
+    <SectionHeading
+        eyebrow="Power on / 03"
+        title="When to Play"
+        align="center"
+    />
+
+    <div class="scoreboard mt-10">
+        <div class="scoreboard-label">
+            <span aria-hidden="true"></span>
+            Club Hours
+            <span aria-hidden="true"></span>
+        </div>
+
+        <p class="scoreboard-time mt-5">
+            {hours}
+        </p>
+
+        <div
+            class="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-bold tracking-wider uppercase md:text-lg"
+        >
+            {
+                days.map((day, index) => (
+                    <>
+                        {index > 0 && (
+                            <span class="text-arcade-blue" aria-hidden="true">
+                                ✦
+                            </span>
+                        )}
+
+                        <span>{day}</span>
+                    </>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .scoreboard {
+        padding: 2.5rem 1rem;
+        border: 3px solid var(--color-arcade-blue);
+        background: #101010;
+
+        box-shadow:
+            inset 0 0 0 6px var(--color-arcade-black),
+            inset 0 0 0 8px var(--color-arcade-orange),
+            var(--shadow-arcade-lg);
+    }
+
+    .scoreboard-label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        color: var(--color-arcade-blue);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+    }
+
+    .scoreboard-label span {
+        width: 2rem;
+        height: 2px;
+        background: var(--color-arcade-blue);
+    }
+
+    .scoreboard-time {
+        font-family: var(--font-scoreboard);
+        font-size: clamp(2.75rem, 8vw, 6rem);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--color-arcade-orange);
+        text-shadow: 0 0 20px rgb(245 124 0 / 40%);
+    }
+</style>

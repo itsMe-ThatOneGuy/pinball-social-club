@@ -1,0 +1,111 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const passes = [
+    { price: 5, duration: "1/2 Hour Pass" },
+    { price: 8, duration: "1 Hour Pass" },
+    { price: 12, duration: "2 Hour Pass" },
+    { price: 20, duration: "Day Pass" },
+];
+---
+
+<section
+    id="pricing"
+    class="pricing-section texture-paper text-arcade-black relative"
+>
+    <div
+        class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
+    >
+        <div>
+            <SectionHeading
+                eyebrow="Choose your play time / 02"
+                title="No Coins."
+                accent="Just Play."
+                description="No coins necessary, all machines are on Freeplay! You just pay for the amount of time you want to play!"
+                surface="light"
+                size="large"
+            />
+
+            <div class="pricing-stamp mt-8 inline-block">
+                ✦ Freeplay Pricing ✦
+            </div>
+        </div>
+
+        <ul class="space-y-6">
+            {
+                passes.map(({ price, duration }) => (
+                    <li class="flex items-center gap-5 md:gap-7">
+                        <div class="price-bumper size-20 shrink-0 md:size-28">
+                            <div class="price-bumper-inner">
+                                <span class="display-heading text-3xl md:text-4xl">
+                                    ${price}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1">
+                            <p class="display-heading text-2xl sm:text-3xl lg:text-4xl">
+                                {duration}
+                            </p>
+
+                            <div class="price-line mt-3" aria-hidden="true" />
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>
+
+<style>
+    .pricing-section {
+        border-block: 6px solid var(--color-arcade-orange);
+    }
+
+    .pricing-stamp {
+        border: 3px solid var(--color-arcade-black);
+        padding: 0.5rem 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transform: rotate(-3deg);
+    }
+
+    .price-bumper {
+        display: grid;
+        place-items: center;
+        padding: 10px;
+        border-radius: 50%;
+        border: 3px solid var(--color-arcade-black);
+
+        background: repeating-conic-gradient(
+            var(--color-arcade-orange) 0deg 18deg,
+            var(--color-arcade-black) 18deg 22.5deg
+        );
+
+        box-shadow:
+            0 0 0 2px var(--color-arcade-cream),
+            0 5px 0 rgb(20 20 20 / 25%);
+    }
+
+    .price-bumper-inner {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        border: 2px solid var(--color-arcade-cream);
+        border-radius: 50%;
+        background: var(--color-arcade-black);
+        color: var(--color-arcade-cream);
+    }
+
+    .price-line {
+        height: 3px;
+
+        background: linear-gradient(
+            to right,
+            var(--color-arcade-orange) 20%,
+            var(--color-arcade-black) 20%
+        );
+    }
+</style>

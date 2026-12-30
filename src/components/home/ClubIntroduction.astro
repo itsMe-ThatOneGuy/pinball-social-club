@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+
+import SectionHeading from "../ui/SectionHeading.astro";
+import ImageFrame from "../ui/ImageFrame.astro";
+
+import venuePhoto from "../../assets/psc-fam.jpg";
+---
+
+<div class="grid items-center gap-12 md:grid-cols-2">
+    <SectionHeading
+        eyebrow="Welcome to the club / 01"
+        title="Good Times."
+        accent="Great Games."
+        description="Your one-stop location for freeplay pinball fun! Whether you want to prove your skills or just hang out, there's pinball here for everyone."
+        size="large"
+        divider
+    />
+
+    <ImageFrame
+        tilted
+        caption="All Machines on Freeplay"
+        class="mx-auto w-full max-w-lg"
+    >
+        <Image
+            src={venuePhoto}
+            alt=""
+            class="block aspect-4/3 w-full object-cover"
+        />
+    </ImageFrame>
+</div>
+
+<style>
+    .photo-placeholder {
+        background: radial-gradient(
+            ellipse at center,
+            #24495d,
+            var(--color-arcade-black) 80%
+        );
+    }
+</style>

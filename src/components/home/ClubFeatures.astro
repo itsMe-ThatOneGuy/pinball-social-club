@@ -1,0 +1,60 @@
+---
+const features = [
+    {
+        icon: "★",
+        title: "Tournaments",
+        description: "Put your skills to the test in our monthly tournaments.",
+    },
+    {
+        icon: "ϟ",
+        title: "League Nights",
+        description: "Meet other players and compete in our weekly leagues.",
+    },
+    {
+        icon: "✦",
+        title: "Leaderboard",
+        description: "Chase the high score on our Stern leaderboard.",
+    },
+];
+---
+
+<div class="mt-12 grid gap-5 md:grid-cols-3">
+    {
+        features.map((feature, index) => (
+            <article class="feature-card relative p-6 md:p-8">
+                <span class="text-arcade-muted absolute top-3 right-4 text-sm font-bold">
+                    / {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span class="feature-icon block text-5xl" aria-hidden="true">
+                    {feature.icon}
+                </span>
+
+                <h2 class="display-heading mt-5 text-3xl">{feature.title}</h2>
+
+                <p class="text-arcade-muted mt-3 leading-relaxed">
+                    {feature.description}
+                </p>
+            </article>
+        ))
+    }
+</div>
+
+<style>
+    .feature-card {
+        --feature-accent: var(--color-arcade-orange);
+
+        background: var(--color-arcade-surface);
+        border: 1px solid var(--color-arcade-border);
+        border-top: 4px solid var(--feature-accent);
+        box-shadow: var(--shadow-arcade);
+    }
+
+    .feature-card:nth-child(even) {
+        --feature-accent: var(--color-arcade-blue);
+    }
+
+    .feature-icon {
+        color: var(--feature-accent);
+    }
+</style>

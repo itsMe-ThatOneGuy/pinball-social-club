@@ -1,0 +1,109 @@
+---
+import ArcadeButton from "../ui/ArcadeButton.astro";
+
+const partyContactUrl = "https://m.me/YOUR_PAGE_USERNAME";
+---
+
+<aside
+    class="party-rental texture-paper text-arcade-black mt-16 grid items-center gap-6 p-6 md:mt-20 md:grid-cols-[auto_1fr_auto] md:gap-8 md:p-8"
+    aria-labelledby="party-rental-title"
+>
+    <!-- Decorative Ticket -->
+    <div
+        class="party-decoration flex flex-col items-center justify-center gap-3"
+        aria-hidden="true"
+    >
+        <span class="text-arcade-ink-blue text-2xl"> ✦ </span>
+
+        <div class="party-ticket">
+            <span class="display-heading text-2xl leading-none">
+                Party
+                <span class="block">Time!</span>
+            </span>
+        </div>
+
+        <span class="text-arcade-ink-blue text-2xl"> ϟ </span>
+    </div>
+
+    <!-- Rental Information -->
+    <div>
+        <p class="eyebrow text-arcade-ink-blue">Party Rentals</p>
+
+        <h2
+            id="party-rental-title"
+            class="display-heading mt-3 text-4xl leading-[0.95] sm:text-5xl"
+        >
+            Let the Good Times
+            <span class="text-arcade-ink-orange block"> Roll. </span>
+        </h2>
+
+        <p class="mt-4 max-w-lg text-base leading-relaxed md:text-lg">
+            Birthdays, celebrations, or just getting together with friends —
+            make your next party a little more pinball! Contact us to learn more
+            about party rentals and availability.
+        </p>
+    </div>
+
+    <!-- Rental Inquiry -->
+    <div class="flex justify-center">
+        <ArcadeButton
+            href={partyContactUrl}
+            surface="light"
+            class="whitespace-nowrap"
+        >
+            Inquire Today ↗
+        </ArcadeButton>
+    </div>
+</aside>
+
+<style>
+    .party-rental {
+        position: relative;
+        border-block: 5px solid var(--color-arcade-orange);
+        box-shadow: var(--shadow-arcade-lg);
+    }
+
+    .party-rental::before,
+    .party-rental::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-arcade-dark);
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .party-rental::before {
+        left: -10px;
+    }
+
+    .party-rental::after {
+        right: -10px;
+    }
+
+    .party-decoration {
+        padding: 1rem;
+    }
+
+    .party-ticket {
+        padding: 0.75rem 1rem;
+        background: var(--color-arcade-orange);
+        border: 2px solid var(--color-arcade-black);
+        outline: 1px solid var(--color-arcade-black);
+        outline-offset: -6px;
+        text-align: center;
+        transform: rotate(-8deg);
+        box-shadow: 3px 3px 0 rgb(20 20 20 / 25%);
+    }
+
+    @media (min-width: 768px) {
+        .party-decoration {
+            align-self: stretch;
+            padding-right: 2rem;
+            border-right: 2px dashed rgb(20 20 20 / 25%);
+        }
+    }
+</style>
