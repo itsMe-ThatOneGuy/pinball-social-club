@@ -5,6 +5,7 @@ import ArcadeButton from "../components/ui/ArcadeButton.astro"
 import PageHeading from "../components/ui/PageHeading.astro";
 import LineHeading from "../components/ui/LineHeading.astro";
 import Callout from "../components/ui/Callout.astro"
+import EmptyState from "../components/ui/EmptyState.astro";
 
 interface Game {
     name: string;
@@ -121,45 +122,28 @@ const pricingUrl = `${baseUrl}/#pricing`;
                 <LineHeading title="Current Lineup" />
 
                 {
-                    fetchError ? (
-                        <div class="empty-state">
-                            <span
-                                class="text-5xl text-arcade-orange"
-                                aria-hidden="true"
-                            >
-                                ϟ
-                            </span>
-
-                            <h3 class="display-heading mt-4 text-4xl">
-                                Tilt!
-                            </h3>
-
-                            <p class="mx-auto mt-4 max-w-md text-arcade-muted">
-                                We're unable to load our game
-                                lineup right now. You can still
-                                view our collection on Pinball Map.
-                            </p>
-
-                            <a
+                fetchError ? (
+                    <EmptyState
+                        title="Tilt!"
+                        description="We're unable to load our game lineup right now. You can still view our collection on Pinball Map."
+                        variant="error"
+                        headingLevel="h3"
+                    >
+                        <a
                                 href="https://pinballmap.com/map/?by_location_id=27576"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="mt-5 inline-block font-bold text-arcade-blue underline"
-                            >
+                        >
                                 View on Pinball Map ↗
-                            </a>
-                        </div>
+                        </a>
+                    </EmptyState>
                     ) : games.length === 0 ? (
-                        <div class="empty-state">
-                            <h3 class="display-heading text-4xl">
-                                Updating the Lineup
-                            </h3>
-
-                            <p class="mt-4 text-arcade-muted">
-                                Check back soon for our current
-                                collection of machines.
-                            </p>
-                        </div>
+                        <EmptyState
+                            title="Updating the Lineup"
+                            description="Check back soon for our current collection of machines."
+                            headingLevel="h3"
+                        />
                     ) : (
                         <>
                             <!-- Search & Filters -->
@@ -298,27 +282,13 @@ const pricingUrl = `${baseUrl}/#pricing`;
                             </ul>
 
                             <!-- No Search Results -->
-                            <div
-                                id="no-game-results"
-                                class="empty-state"
-                                hidden
+                            <EmptyState
+                                    id="no-game-results"
+                                    title="No Matches Found"
+                                    description="Try a different search or select another manufacturer."
+                                    headingLevel="h3"
+                                    hidden
                             >
-                                <span
-                                    class="text-5xl text-arcade-blue"
-                                    aria-hidden="true"
-                                >
-                                    ✦
-                                </span>
-
-                                <h3 class="display-heading mt-4 text-4xl">
-                                    No Matches Found
-                                </h3>
-
-                                <p class="mt-4 text-arcade-muted">
-                                    Try a different search or
-                                    select another manufacturer.
-                                </p>
-
                                 <ArcadeButton
                                     id="reset-game-filters"
                                     type="button"
@@ -327,7 +297,7 @@ const pricingUrl = `${baseUrl}/#pricing`;
                                 >
                                     Reset Filters
                                 </ArcadeButton>
-                            </div>
+                            </EmptyState>
                         </>
                     )
                 }
@@ -684,13 +654,6 @@ const pricingUrl = `${baseUrl}/#pricing`;
 
     .results-toolbar {
         border-block: 1px solid #555;
-    }
-
-    .empty-state {
-        padding: 3.5rem 1.5rem;
-        background: #141414;
-        border: 2px dashed #555;
-        text-align: center;
     }
 
     .source-note {

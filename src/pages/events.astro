@@ -5,6 +5,7 @@ import ArcadeButton from "../components/ui/ArcadeButton.astro";
 import PageHeading from "../components/ui/PageHeading.astro";
 import SectionDivider from "../components/ui/SectionDivider.astro";
 import Callout from "../components/ui/Callout.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 
 import { getCollection, render } from "astro:content";
 
@@ -110,10 +111,11 @@ const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
 
             {
                 renderedEvents.length === 0 && (
-                    <p class="text-arcade-muted py-16 text-center">
-                        Check back soon for information about our recurring
-                        events.
-                    </p>
+                    <EmptyState
+                        title="More Events Coming Soon"
+                        description="Check back soon to learn more about our recurring events a the Pinball Social Club."
+                        class="my-12"
+                    />
                 )
             }
         </div>

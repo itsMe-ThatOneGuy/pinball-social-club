@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+    title: string;
+    description: string;
+    variant?: "default" | "error";
+    headingLevel?: "h2" | "h3";
+}
+
+const {
+    title,
+    description,
+    variant = "default",
+    headingLevel: Heading = "h2",
+    class: className,
+    ...attrs
+} = Astro.props;
+
+const isError = variant === "error";
+---
+
+<div
+    {...attrs}
+    class:list={[
+        "empty-state border-arcade-border border-2 border-dashed",
+        "bg-arcade-black px-6 py-12 text-center md:py-16",
+        className,
+    ]}
+>
+    <span
+        class:list={[
+            "block text-5xl leading-none",
+            isError ? "text-arcade-orange" : "text-arcade-blue",
+        ]}
+        aria-hidden="true"
+    >
+        {isError ? "ϟ" : "✦"}
+    </span>
+
+    <Heading class="display-heading mt-5 text-4xl">
+        {title}
+    </Heading>
+
+    <p class="text-arcade-muted mx-auto mt-4 max-w-md leading-relaxed">
+        {description}
+    </p>
+
+    {
+        Astro.slots.has("default") && (
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <slot />
+            </div>
+        )
+    }
+</div>
+
+<style>
+    .empty-state[hidden] {
+        display: none;
+    }
+</style>

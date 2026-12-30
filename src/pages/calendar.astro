@@ -9,6 +9,7 @@ import ArcadeButton from "../components/ui/ArcadeButton.astro";
 import PageHeading from "../components/ui/PageHeading.astro";
 import LineHeading from "../components/ui/LineHeading.astro";
 import Callout from "../components/ui/Callout.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 
 const calendar = await getCollection("calendarItems");
 const entries = normalizeCalendar(calendar);
@@ -97,23 +98,11 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
                         ))}
                     </div>
                 ) : (
-                    <div class="empty-calendar my-16 px-6 py-16 text-center">
-                        <span
-                            class="text-arcade-blue text-6xl"
-                            aria-hidden="true"
-                        >
-                            ✦
-                        </span>
-
-                        <h2 class="display-heading mt-5 text-4xl">
-                            Nothing on the Scoreboard
-                        </h2>
-
-                        <p class="text-arcade-muted mx-auto mt-4 max-w-md">
-                            There are no upcoming events scheduled right now.
-                            Check back soon to see what's happening at the club.
-                        </p>
-                    </div>
+                    <EmptyState
+                        title="Nothing on the Scoreboard"
+                        description="There are no upcoming events scheduled right now. Check back soon to see what's happening at the club."
+                        class="my-16"
+                    />
                 )
             }
 
@@ -487,10 +476,5 @@ const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
 <style>
     .calendar-toolbar {
         border-block: 2px solid #2a9ddf;
-    }
-
-    .empty-calendar {
-        border: 2px dashed #555;
-        background: #141414;
     }
 </style>
