@@ -1,0 +1,54 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+    width?: "default" | "wide";
+    class?: string;
+    contentId?: string;
+}
+
+const {
+    title,
+    description,
+    width = "default",
+    class: className,
+    contentId,
+} = Astro.props;
+
+const widths = {
+    default: "max-w-6xl",
+    wide: "max-w-7xl",
+};
+---
+
+<BaseLayout {title} {description}>
+    <div
+        class:list={[
+            "texture-dark text-arcade-cream overflow-hidden",
+            className,
+        ]}
+    >
+        <div
+            id={contentId}
+            class:list={["page-content mx-auto w-full", widths[width]]}
+        >
+            <slot />
+        </div>
+
+        <slot name="full-width" />
+    </div>
+
+    <slot name="overlay" />
+</BaseLayout>
+
+<style>
+    .page-content {
+        padding-inline: var(--page-gutter);
+
+        padding-top: calc(var(--header-height) + var(--page-header-gap));
+
+        padding-bottom: 5rem;
+    }
+</style>

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentLayout from "../layouts/ContentLayout.astro";
 import GameCard from "../components/GamesCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro"
 import PageHeading from "../components/ui/PageHeading.astro";
@@ -64,10 +64,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pricingUrl = `${baseUrl}/#pricing`;
 ---
 
-<BaseLayout title="Game Lineup">
-    <section class="games-page texture-dark overflow-hidden text-arcade-cream">
-        <div class="mx-auto max-w-6xl px-6 pb-20 pt-30 md:px-12 md:pt-36">
-
+<ContentLayout title="Game Lineup" class="games-page">
             <!-- Page Introduction -->
             <PageHeading
                 eyebrow="Find Your Next High Score"
@@ -329,10 +326,10 @@ const pricingUrl = `${baseUrl}/#pricing`;
                     </div>
                 </aside>
             </section>
-        </div>
 
         <!-- Freeplay CTA -->
         <Callout
+            slot="full-width"
             eyebrow="No Quarters. No Tokens."
             title="Just One More"
             accent="Game."
@@ -347,8 +344,7 @@ const pricingUrl = `${baseUrl}/#pricing`;
                 <span aria-hidden="true">→</span>
             </ArcadeButton>
         </Callout>
-    </section>
-</BaseLayout>
+</ContentLayout>
 <script>
     function initGameDirectory() {
         const list = document.querySelector<HTMLUListElement>(
@@ -576,7 +572,7 @@ const pricingUrl = `${baseUrl}/#pricing`;
     initGameDirectory();
 </script>
 <style>
-    .games-page [hidden] {
+    :global(.games-page) [hidden] {
         display: none !important;
     }
 

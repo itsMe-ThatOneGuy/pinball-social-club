@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { normalizeCalendar } from "../utils/normalizeCalendar";
 
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentLayout from "../layouts/ContentLayout.astro";
 import CalendarCard from "../components/CalendarCard.astro";
 import CalendarModal from "../components/CalendarModal.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
@@ -49,83 +49,74 @@ for (const entry of currentEntries) {
 const eventsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/events/`;
 ---
 
-<BaseLayout title="Calendar">
-    <section class="texture-dark text-arcade-cream">
-        <div
-            id="calendar-content"
-            class="mx-auto max-w-7xl px-6 pt-30 pb-20 md:px-12 md:pt-36"
-        >
-            <!-- Page Introduction -->
-            <PageHeading
-                eyebrow="Mark Your Calendar"
-                title="Let's"
-                accent="Play."
-                subtitle="Upcoming Events"
-                description="Find upcoming tournaments, league nights, and special events at the Pinball Social Club. Pick an event and get ready to play."
-            />
-            <!-- Calendar Information Bar -->
-            <div
-                class="calendar-toolbar flex flex-wrap items-center justify-between gap-4 py-5"
-            >
-                <p class="text-arcade-muted flex items-center gap-3 text-sm">
-                    <span class="text-arcade-blue text-xl" aria-hidden="true">
-                        ✦
-                    </span>
+<ContentLayout title="Calendar" width="wide" contentId="calendar-content">
+    <!-- Page Introduction -->
+    <PageHeading
+        eyebrow="Mark Your Calendar"
+        title="Let's"
+        accent="Play."
+        subtitle="Upcoming Events"
+        description="Find upcoming tournaments, league nights, and special events at the Pinball Social Club. Pick an event and get ready to play."
+    />
+    <!-- Calendar Information Bar -->
+    <div
+        class="calendar-toolbar flex flex-wrap items-center justify-between gap-4 py-5"
+    >
+        <p class="text-arcade-muted flex items-center gap-3 text-sm">
+            <span class="text-arcade-blue text-xl" aria-hidden="true"> ✦ </span>
 
-                    Select any event for more details.
-                </p>
+            Select any event for more details.
+        </p>
 
-                <p class="eyebrow text-arcade-orange">
-                    {currentEntries.length} &nbsp; Upcoming &nbsp;
-                    {currentEntries.length === 1 ? "Event" : "Events"}
-                </p>
+        <p class="eyebrow text-arcade-orange">
+            {currentEntries.length} &nbsp; Upcoming &nbsp;
+            {currentEntries.length === 1 ? "Event" : "Events"}
+        </p>
+    </div>
+
+    <!-- Calendar Entries -->
+    {
+        currentEntries.length > 0 ? (
+            <div class="mt-12 space-y-16 md:space-y-20">
+                {[...groupedEntries].map(([month, monthEntries]) => (
+                    <section>
+                        <LineHeading title={month} />
+
+                        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                            {monthEntries.map((entry) => (
+                                <CalendarCard details={entry} />
+                            ))}
+                        </div>
+                    </section>
+                ))}
             </div>
+        ) : (
+            <EmptyState
+                title="Nothing on the Scoreboard"
+                description="There are no upcoming events scheduled right now. Check back soon to see what's happening at the club."
+                class="my-16"
+            />
+        )
+    }
 
-            <!-- Calendar Entries -->
-            {
-                currentEntries.length > 0 ? (
-                    <div class="mt-12 space-y-16 md:space-y-20">
-                        {[...groupedEntries].map(([month, monthEntries]) => (
-                            <section>
-                                <LineHeading title={month} />
+    <!-- Recurring Events CTA -->
+    <Callout
+        eyebrow="Get to Know the Club"
+        title="More Than Just"
+        accent="Pinball."
+        accentInline
+        description="Want to learn more about our tournaments, leagues, and other recurring events? Discover what happens at the club."
+        variant="contained"
+        class="mt-20"
+    >
+        <ArcadeButton href={eventsUrl}>
+            Explore Recurring Events
+            <span aria-hidden="true">→</span>
+        </ArcadeButton>
+    </Callout>
 
-                                <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-                                    {monthEntries.map((entry) => (
-                                        <CalendarCard details={entry} />
-                                    ))}
-                                </div>
-                            </section>
-                        ))}
-                    </div>
-                ) : (
-                    <EmptyState
-                        title="Nothing on the Scoreboard"
-                        description="There are no upcoming events scheduled right now. Check back soon to see what's happening at the club."
-                        class="my-16"
-                    />
-                )
-            }
-
-            <!-- Recurring Events CTA -->
-            <Callout
-                eyebrow="Get to Know the Club"
-                title="More Than Just"
-                accent="Pinball."
-                accentInline
-                description="Want to learn more about our tournaments, leagues, and other recurring events? Discover what happens at the club."
-                variant="contained"
-                class="mt-20"
-            >
-                <ArcadeButton href={eventsUrl}>
-                    Explore Recurring Events
-                    <span aria-hidden="true">→</span>
-                </ArcadeButton>
-            </Callout>
-        </div>
-    </section>
-
-    <CalendarModal />
-</BaseLayout>
+    <CalendarModal slot="overlay" />
+</ContentLayout>
 <script>
     import DOMPurify from "dompurify";
 

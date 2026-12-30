@@ -51,12 +51,14 @@
 
     /* Page spacing */
     --page-gutter: 1.5rem;
+    --page-header-gap: 3rem;
 }
 
 @media (min-width: 768px) {
     :root {
         --header-height: 5.5rem;
         --page-gutter: 3rem;
+        --page-header-gap: 3rem;
     }
 }
 
