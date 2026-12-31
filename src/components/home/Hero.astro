@@ -4,17 +4,21 @@ import { withBase } from "../../utils/path.ts";
 
 import backgroundImg from "../../images/backgroundTemp.jpg";
 import desktopBanner from "../../assets/desktop-banner.png";
+import mobileBanner from "../../assets/mobile-banner.png";
+
 import OutlineButton from "../ui/OutlineButton.astro";
 
-const bannerRatio = desktopBanner.height / desktopBanner.width;
-const bannerOverlap = `${bannerRatio * 50}vw`;
+const desktopBannerOverlap = `${(desktopBanner.height / desktopBanner.width) * 50}vw`;
+
+const mobileBannerOverlap = `${(mobileBanner.height / mobileBanner.width) * 50}vw`;
 ---
 
 <section
     class="hero relative isolate flex min-h-[90svh] items-center justify-center bg-cover bg-center bg-no-repeat"
     style={`
         background-image: url(${backgroundImg.src});
-        --banner-overlap: ${bannerOverlap};
+        --desktop-banner-overlap: ${desktopBannerOverlap};
+        --mobile-banner-overlap: ${mobileBannerOverlap};
     `}
 >
     <!-- Background overlay -->
@@ -81,7 +85,22 @@ const bannerOverlap = `${bannerRatio * 50}vw`;
         class="pointer-events-none absolute bottom-0 left-0 z-20 w-full translate-y-1/2"
         aria-hidden="true"
     >
-        <Image class="block h-auto w-full" src={desktopBanner} alt="" />
+        <picture class="block w-full">
+            <source
+                media="(min-width: 768px)"
+                srcset={desktopBanner.src}
+                width={desktopBanner.width}
+                height={desktopBanner.height}
+            />
+
+            <img
+                class="block h-auto w-full"
+                src={mobileBanner.src}
+                width={mobileBanner.width}
+                height={mobileBanner.height}
+                alt=""
+            />
+        </picture>
     </div>
 </section>
 
@@ -90,6 +109,13 @@ const bannerOverlap = `${bannerRatio * 50}vw`;
         --header-height: 6rem;
         --hero-spacing: clamp(1.5rem, 4svh, 3rem);
         --hero-top-spacing: var(--hero-spacing);
+        --banner-overlap: var(--mobile-banner-overlap);
+    }
+
+    @media (min-width: 768px) {
+        .hero {
+            --banner-overlap: var(--desktop-banner-overlap);
+        }
     }
 
     @media (min-width: 1024px) {
