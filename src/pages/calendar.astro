@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { normalizeCalendar } from "../utils/normalizeCalendar";
+import type { CalendarEvent } from "../types/calendar.ts";
 
 import ContentLayout from "../layouts/ContentLayout.astro";
 import CalendarCard from "../components/CalendarCard.astro";
@@ -14,9 +15,7 @@ import EmptyState from "../components/ui/EmptyState.astro";
 const calendar = await getCollection("calendarItems");
 const entries = normalizeCalendar(calendar);
 
-type CalendarEntry = (typeof entries)[number];
-
-function filterUpcomingEvents(events: CalendarEntry[]) {
+function filterUpcomingEvents(events: CalendarEvent[]) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -32,7 +31,7 @@ function filterUpcomingEvents(events: CalendarEntry[]) {
 
 const currentEntries = filterUpcomingEvents(entries);
 
-const groupedEntries = new Map<string, CalendarEntry[]>();
+const groupedEntries = new Map<string, CalendarEvent[]>();
 
 for (const entry of currentEntries) {
     const month = entry.date.toLocaleDateString("en-US", {
