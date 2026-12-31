@@ -1,4 +1,6 @@
 ---
+import { getGames } from "../services/games.ts"
+
 import ContentLayout from "../layouts/ContentLayout.astro";
 import GameCard from "../components/GamesCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro"
@@ -17,37 +19,14 @@ let games: Game[] = [];
 let fetchError = false;
 
 try {
-    const response = await fetch(
-        "https://pbsc-games-api.invadernny.org/api/data",
-        {
-            signal: AbortSignal.timeout(10000),
-        }
+    games = await getGames();
+
+    games.sort((a,b) => 
+        a.name.localeCompare(b.name)
     );
-
-    if (!response.ok) {
-        throw new Error(
-            `Games API returned ${response.status}`
-        );
-    }
-
-    const result = await response.json();
-
-    if (!Array.isArray(result?.data?.machines)) {
-        throw new Error("Invalid games API response");
-    }
-
-    games = result.data.machines
-        .filter(
-            (game: Game) =>
-                typeof game?.name === "string" &&
-                game.name.trim().length > 0
-        )
-        .sort((a: Game, b: Game) =>
-            a.name.localeCompare(b.name)
-        );
 } catch (error) {
     console.error("Unable to fetch game list:", error);
-    fetchError = true;
+    fetchError = true
 }
 
 const manufacturers = [
