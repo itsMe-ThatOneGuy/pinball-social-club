@@ -1,9 +1,9 @@
 ---
 import { Image, getImage } from "astro:assets";
-import type { normalizeCalendar } from "../utils/normalizeCalendar";
+import type { CalendarEvent } from "../types/calendar";
 
 interface Props {
-    details: ReturnType<typeof normalizeCalendar>[number];
+    details: CalendarEvent;
 }
 
 const { details } = Astro.props;
