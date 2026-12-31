@@ -1,13 +1,17 @@
 ---
-import { Image } from "astro:assets";
-import footerBanner from "../assets/desktop-footer-banner-cropped.png";
+import desktopBanner from "../assets/desktop-footer-banner-cropped.png";
+import mobileBanner from "../assets/mobile-footer-banner.png";
 ---
 
-<div class="aspect-14/1 w-full overflow-hidden">
-    <Image
-        src={footerBanner}
-        alt="Pinball • Community • Good Times"
-        class="block h-full w-full scale-110 object-cover object-center"
-        loading="lazy"
-    />
+<div class="aspect-4/1 w-full overflow-hidden md:aspect-14/1">
+    <picture class="block h-full w-full">
+        <source media="(min-width: 768px)" srcset={desktopBanner.src} />
+
+        <img
+            src={mobileBanner.src}
+            alt="Pinball • Community • Good Times"
+            class="block h-full w-full scale-110 object-cover object-center"
+            loading="lazy"
+        />
+    </picture>
 </div>
