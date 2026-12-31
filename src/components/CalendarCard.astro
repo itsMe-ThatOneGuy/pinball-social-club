@@ -2,26 +2,22 @@
 import { Image, getImage } from "astro:assets";
 import type { CalendarEvent } from "../types/calendar";
 
+import {
+    formatFullDate,
+    formatShortMonth,
+    formatShortWeekday,
+} from "../utils/date";
+
 interface Props {
     details: CalendarEvent;
 }
 
 const { details } = Astro.props;
 
-const month = details.date.toLocaleDateString("en-US", {
-    month: "short",
-});
-
-const weekday = details.date.toLocaleDateString("en-US", {
-    weekday: "short",
-});
-
-const formattedDate = details.date.toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    weekday: "long",
-    year: "numeric",
-});
+const month = formatShortMonth(details.date);
+const day = details.date.getUTCDate();
+const weekday = formatShortWeekday(details.date);
+const formattedDate = formatFullDate(details.date);
 
 const entryFee =
     details.entryFee != null
@@ -82,7 +78,7 @@ const modalImage = details.thumbnail
             </span>
 
             <span class="date-day">
-                {details.date.getDate()}
+                {day}
             </span>
 
             <span class="date-weekday">
