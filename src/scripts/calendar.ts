@@ -1,4 +1,7 @@
 import DOMPurify from 'dompurify';
+import { lockScroll, unlockScroll } from '../utils/browser/scrollLock';
+
+const SCROLL_LOCK_OWNER = 'calendar-modal';
 
 export function initCalendar() {
 	const modal = document.querySelector<HTMLDialogElement>('#modal');
@@ -41,7 +44,6 @@ export function initCalendar() {
 
 	let currentEventId: string | null = null;
 	let previousFocus: HTMLElement | null = null;
-	let addedScrollLock = false;
 
 	function setText(selector: string, value = '') {
 		const element = modal!.querySelector<HTMLElement>(selector);
@@ -108,7 +110,7 @@ export function initCalendar() {
 
 		modal!.showModal();
 
-		addedScrollLock = !document.body.classList.contains('overflow-hidden');
+		lockScroll(SCROLL_LOCK_OWNER);
 
 		document.body.classList.add('overflow-hidden');
 	}
@@ -118,11 +120,8 @@ export function initCalendar() {
 			modal!.close();
 		}
 
-		if (addedScrollLock) {
-			document.body.classList.remove('overflow-hidden');
-		}
+		unlockScroll(SCROLL_LOCK_OWNER);
 
-		addedScrollLock = false;
 		currentEventId = null;
 
 		previousFocus?.focus({

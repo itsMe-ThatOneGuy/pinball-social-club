@@ -1,3 +1,6 @@
+import { lockScroll, unlockScroll } from '../utils/browser/scrollLock.ts';
+const SCROLL_LOCK_OWNER = 'mobile-nav';
+
 export function initNavigation(): void {
 	const header = document.querySelector<HTMLElement>('#site-header');
 
@@ -16,7 +19,6 @@ export function initNavigation(): void {
 
 		let lastScrollY = Math.max(window.scrollY, 0);
 		let ticking = false;
-		let ownsScrollLock = false;
 
 		const isMenuOpen = () => {
 			return mobileNav.dataset.visible === 'true';
@@ -43,10 +45,7 @@ export function initNavigation(): void {
 			openText.classList.remove('hidden');
 			closeText.classList.add('hidden');
 
-			if (ownsScrollLock) {
-				document.body.classList.remove('overflow-hidden');
-				ownsScrollLock = false;
-			}
+			unlockScroll(SCROLL_LOCK_OWNER);
 
 			lastScrollY = Math.max(window.scrollY, 0);
 		};
@@ -62,7 +61,7 @@ export function initNavigation(): void {
 			openText.classList.add('hidden');
 			closeText.classList.remove('hidden');
 
-			ownsScrollLock = !document.body.classList.contains('overflow-hidden');
+			lockScroll(SCROLL_LOCK_OWNER);
 
 			document.body.classList.add('overflow-hidden');
 		};
