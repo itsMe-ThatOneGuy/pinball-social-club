@@ -1,11 +1,10 @@
 ---
+import { Image } from "astro:assets";
+import { withBase } from "../../utils/path.ts";
+
 import backgroundImg from "../../images/backgroundTemp.jpg";
 import desktopBanner from "../../assets/desktop-banner.png";
 import OutlineButton from "../ui/OutlineButton.astro";
-
-import { Image } from "astro:assets";
-
-const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const bannerRatio = desktopBanner.height / desktopBanner.width;
 const bannerOverlap = `${bannerRatio * 50}vw`;
@@ -62,15 +61,15 @@ const bannerOverlap = `${bannerRatio * 50}vw`;
             <div
                 class="hero-actions flex flex-wrap justify-center gap-3 sm:gap-5"
             >
-                <OutlineButton href={`${baseUrl}/events`} variant="filled">
+                <OutlineButton href={withBase("/events/")} variant="filled">
                     Events →
                 </OutlineButton>
 
-                <OutlineButton href={`${baseUrl}/games`} variant="blue">
+                <OutlineButton href={withBase("/games/")} variant="blue">
                     Games →
                 </OutlineButton>
 
-                <OutlineButton href={`${baseUrl}/calendar`} variant="cream">
+                <OutlineButton href={withBase("/calendar/")} variant="cream">
                     Calendar →
                 </OutlineButton>
             </div>

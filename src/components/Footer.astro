@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/path";
+
 import Social from "./Social.astro";
 ---
 
@@ -8,7 +10,7 @@ import Social from "./Social.astro";
     >
         <!-- Logo -->
         <a
-            href={import.meta.env.BASE_URL}
+            href={withBase("/")}
             class="hover:text-arcade-orange font-[Bebas_Neue] text-5xl tracking-wider transition-colors"
             aria-label="The Pinball Social Club home"
         >

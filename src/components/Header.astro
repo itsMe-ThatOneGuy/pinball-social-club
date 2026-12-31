@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/path";
+
 import Nav from "./Nav.astro";
 import Social from "./Social.astro";
 ---
@@ -14,7 +16,7 @@ import Social from "./Social.astro";
             class="hidden h-(--header-height) w-full items-center px-[4vw] md:flex"
         >
             <a
-                href={`${import.meta.env.BASE_URL}`}
+                href={withBase("/")}
                 class="text-arcade-cream hover:text-arcade-orange font-[Bebas_Neue] text-5xl tracking-wider transition-colors"
                 aria-label="Pinball Social Club home"
             >
@@ -37,7 +39,7 @@ import Social from "./Social.astro";
             class="flex h-(--header-height) items-center px-6 md:hidden"
         >
             <a
-                href={`${import.meta.env.BASE_URL}`}
+                href={withBase("/")}
                 class="text-arcade-cream hover:text-arcade-orange font-[Bebas_Neue] text-4xl tracking-wider transition-colors"
                 aria-label="Pinball Social Club home"
             >

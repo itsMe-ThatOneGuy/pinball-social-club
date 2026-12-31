@@ -1,6 +1,7 @@
 ---
 import { getGames } from "../services/games.ts";
 import type { Game } from "../types/games.ts";
+import { withBase } from "../utils/path";
 
 import ContentLayout from "../layouts/ContentLayout.astro";
 import GameCard from "../components/GamesCard.astro";
@@ -34,8 +35,7 @@ const manufacturers = [
     ),
 ].sort((a, b) => a.localeCompare(b));
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
-const pricingUrl = `${baseUrl}/#pricing`;
+const pricingUrl = withBase("/#pricing");
 ---
 
 <ContentLayout title="Game Lineup" class="games-page">

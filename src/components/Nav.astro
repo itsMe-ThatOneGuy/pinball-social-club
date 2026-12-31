@@ -1,20 +1,22 @@
 ---
+import { withBase } from "../utils/path";
+
 const NAV_LINKS = [
     {
         name: "Home",
-        link: `${import.meta.env.BASE_URL}`,
+        link: withBase("/"),
     },
     {
         name: "Events",
-        link: `${import.meta.env.BASE_URL}/events`,
+        link: withBase("/events/"),
     },
     {
         name: "Games",
-        link: `${import.meta.env.BASE_URL}/games`,
+        link: withBase("/games/"),
     },
     {
         name: "Calendar",
-        link: `${import.meta.env.BASE_URL}/calendar`,
+        link: withBase("/calendar/"),
     },
 ];
 

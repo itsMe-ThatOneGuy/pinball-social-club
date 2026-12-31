@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/path";
+
 import ContentLayout from "../layouts/ContentLayout.astro";
 import EventCard from "../components/EventCard.astro";
 import ArcadeButton from "../components/ui/ArcadeButton.astro";
@@ -26,7 +28,7 @@ const renderedEvents = await Promise.all(
     }),
 );
 
-const calendarUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/calendar/`;
+const calendarUrl = withBase("/calendar/");
 ---
 
 <ContentLayout title="Recurring Events">
