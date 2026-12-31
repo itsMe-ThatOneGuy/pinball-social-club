@@ -11,11 +11,7 @@ import EmptyState from "../components/ui/EmptyState.astro";
 
 import { getCollection, render } from "astro:content";
 
-const events = (await getCollection("events")).sort(
-    (a, b) =>
-        (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
-        a.data.title.localeCompare(b.data.title),
-);
+const events = await getCollection("events");
 
 const renderedEvents = await Promise.all(
     events.map(async (entry) => {
