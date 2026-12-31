@@ -1,3 +1,22 @@
+import type { Game } from '../types/games';
+
+function isGame(value: unknown): value is Game {
+	if (typeof value !== 'object' || value === null) {
+		return false;
+	}
+
+	const game = value as Record<string, unknown>;
+
+	return (
+		typeof game.name === 'string' &&
+		game.name.trim().length > 0 &&
+		(game.manufacturer == null || typeof game.manufacturer === 'string') &&
+		(game.year == null ||
+			typeof game.year === 'number' ||
+			typeof game.year === 'string')
+	);
+}
+
 export async function getGames() {
 	const response = await fetch(
 		'https://pbsc-games-api.invadernny.org/api/data',
@@ -16,7 +35,5 @@ export async function getGames() {
 		throw new Error('Invalid games API response');
 	}
 
-	return result.data.machines.filter(
-		(game) => typeof game?.name === 'string' && game.name.trim().length > 0,
-	);
+	return result.data.machines.filter(isGame);
 }

@@ -1,5 +1,6 @@
 ---
-import { getGames } from "../services/games.ts"
+import { getGames } from "../services/games.ts";
+import type { Game } from "../types/games.ts";
 
 import ContentLayout from "../layouts/ContentLayout.astro";
 import GameCard from "../components/GamesCard.astro";
@@ -8,12 +9,6 @@ import PageHeading from "../components/ui/PageHeading.astro";
 import LineHeading from "../components/ui/LineHeading.astro";
 import Callout from "../components/ui/Callout.astro"
 import EmptyState from "../components/ui/EmptyState.astro";
-
-interface Game {
-    name: string;
-    manufacturer?: string | null;
-    year?: number | string | null;
-}
 
 let games: Game[] = [];
 let fetchError = false;
